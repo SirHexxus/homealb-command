@@ -43,7 +43,7 @@ EXIT_WIKI_WRITE = 5
 EXIT_CALENDAR_FAIL = 6
 EXIT_DECLINED = 7
 
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-3.5-flash"
 DEFAULT_CALENDAR_ALIASES = Path.home() / ".config" / "mnemosyne" / "calendar-aliases.json"
 DEFAULT_GCAL_CREDS_PATH = Path.home() / ".config" / "mnemosyne" / "gcal-creds.json"
 SCRIPT_VERSION = "extract-image-data@1.1"

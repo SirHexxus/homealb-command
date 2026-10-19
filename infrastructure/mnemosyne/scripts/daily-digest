@@ -958,7 +958,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--model", type=str, default=None, metavar="NAME",
-        help="Override the Vertex model from creds (e.g. gemini-2.5-pro)",
+        help="Override the Vertex model from creds (e.g. gemini-3.8-flash)",
     )
     args = parser.parse_args()
 

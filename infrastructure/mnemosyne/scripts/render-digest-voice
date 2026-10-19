@@ -44,7 +44,8 @@ DEFAULT_PERSONA = "haley"
 
 # TTS preview model on Vertex. pro-tts is the default — slower, more deliberate
 # delivery that holds up at James's 1.5x playback (A/B-selected 2026-06-03).
-# flash-tts is available for A/B via --model. Both verified on us-central1.
+# flash-tts is available for A/B via --model. Both verified on us-central1 and
+# on global (2026-10-18; Vertex creds moved to global for Gemini 3.x).
 DEFAULT_TTS_MODEL = "gemini-2.5-pro-preview-tts"
 
 # Gemini TTS PCM output format: 24 kHz, 16-bit, mono, little-endian.

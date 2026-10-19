@@ -9,7 +9,7 @@ non-zero on error so callers can fall back exactly as they did with claude.
 Usage:
   llm-call "prompt text"
   echo "prompt" | llm-call -
-  llm-call --system "system prompt" --model gemini-2.5-flash "user prompt"
+  llm-call --system "system prompt" --model gemini-3.5-flash "user prompt"
 """
 from __future__ import annotations
 

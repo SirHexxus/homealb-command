@@ -25,7 +25,7 @@ import os
 from pathlib import Path
 
 DEFAULT_VERTEX_CREDS_PATH = Path.home() / ".config" / "mnemosyne" / "vertex-creds.json"
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL = "gemini-3.5-flash"
 
 
 class LLMError(RuntimeError):
