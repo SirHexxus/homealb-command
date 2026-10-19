@@ -7,7 +7,7 @@ Reads three sources, all read-only, and writes a REFERENCE system map:
   touches that table or is a Stripe sale alert (active flag, trigger, error
   workflow, Claude tag, whether the homelab-command export matches), and the
   tools the Pipeline Ops MCP server exposes;
-- the hermes host (LXC 110) over ssh: the client reply-monitor timers, leftover
+- the n8n host (LXC 107) over ssh: the client reply-monitor timers, leftover
   legacy units, and per-client monitor state;
 - the workstation: the per-client configs and the tools in the control room.
 
@@ -57,18 +57,18 @@ CLIENT_DIR = Path.home() / ".config" / "hexxus" / "clients"
 # Client config keys safe to publish. Addresses and recipients stay off the page.
 CLIENT_KEYS = ("CLIENT_NAME", "MAILBOXES", "SEND_MAILBOX", "WATCH_FOLDERS")
 
-MONITOR_HOST = "root@10.0.50.17"
+MONITOR_HOST = "root@10.0.50.13"
 SSH_TIMEOUT_SECONDS = 30
 HTTP_TIMEOUT_SECONDS = 30
 
 BANNER = (
     "<!-- GENERATED FILE — DO NOT EDIT.\n"
-    "     Source of truth: the n8n API, the hermes host (ssh), and the workstation.\n"
+    "     Source of truth: the n8n API, the n8n host (ssh), and the workstation.\n"
     "     Regenerate with: build-sales-pipeline-map  (homelab-command/infrastructure/"
     "mnemosyne/scripts). -->\n"
 )
 
-# Runs on the hermes host. Prints one JSON document; reads only.
+# Runs on the monitor host. Prints one JSON document; reads only.
 REMOTE_PROBE = r"""
 import json, pathlib, subprocess
 def sh(*a):
@@ -222,7 +222,7 @@ def collect_n8n() -> dict:
 
 
 def collect_host() -> dict:
-    """Read the monitor timers and state on the hermes host over ssh."""
+    """Read the monitor timers and state on the monitor host over ssh."""
     try:
         result = subprocess.run(
             ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", MONITOR_HOST, "python3", "-"],
@@ -284,7 +284,7 @@ def render(n8n: dict, host: dict, local: dict, created: str, today: str) -> str:
         "source: claude_code",
         "tags: [sales-pipeline, n8n, hexxus, automation, homelab]",
         "source_url: null",
-        'source_of_truth: "n8n public API + hermes host (ssh 10.0.50.17) + '
+        'source_of_truth: "n8n public API + n8n host (ssh 10.0.50.13) + '
         '~/.config/hexxus/clients + ~/projects/sales-pipeline/tools"',
         f"verified: {today}",
         f"fresh_days: {FRESH_DAYS}",
@@ -334,7 +334,7 @@ def render(n8n: dict, host: dict, local: dict, created: str, today: str) -> str:
         "",
         f"Exposed by `{MCP_WORKFLOW_ID}`: " + ", ".join(f"`{t}`" for t in n8n["tools"]) + ".",
         "",
-        "## Reply-monitor timers (hermes, LXC 110)",
+        "## Reply-monitor timers (n8n host, LXC 107)",
         "",
         "| Timer | Enabled | Active | Schedule |",
         "|-------|---------|--------|----------|",
@@ -349,7 +349,7 @@ def render(n8n: dict, host: dict, local: dict, created: str, today: str) -> str:
         "",
         "## Clients",
         "",
-        "| Slug | Name | Mailboxes | Send mailbox | Folders | On hermes | Host state |",
+        "| Slug | Name | Mailboxes | Send mailbox | Folders | On host | Host state |",
         "|------|------|-----------|--------------|---------|-----------|------------|",
     ]
     slugs = sorted(set(local["clients"]) | set(host["clients"]))
