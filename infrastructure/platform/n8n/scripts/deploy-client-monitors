@@ -1,0 +1,178 @@
+#!/usr/bin/env bash
+################################################################################
+# deploy-client-monitors - ship the per-client outreach monitors to the n8n
+# container (LXC 107, 10.0.50.13) and generate their systemd timer+service
+# pairs. The n8n container is the home for deterministic workers that are not
+# Mnemosyne's; the monitors moved here from hermes (LXC 110) on 2026-10-19.
+#
+# Supersedes the hand-rsync'd /opt/smithscale-monitor from the 2026-07-25
+# laptop-to-homelab migration, which was never codified. Idempotent: safe to
+# re-run. Does NOT enable timers by default - pass --enable for that, so a
+# deploy can be staged and reviewed before it starts firing.
+#
+#   deploy-client-monitors --dry-run
+#   deploy-client-monitors
+#   deploy-client-monitors --enable
+#
+# Client configs come from the workstation's ~/.config/hexxus/clients/ and the
+# mailbox credentials from ~/.config/hexxus/*.env. Both are copied to
+# /root/.config/hexxus/ on the target. The units also read
+# /root/.config/hexxus/telegram.env, which is not shipped (there is no
+# workstation copy); it must already exist on the target.
+################################################################################
+set -u
+set -o pipefail
+
+TARGET=${TARGET:-root@10.0.50.13}
+SRC_TOOLS=${SRC_TOOLS:-$HOME/projects/sales-pipeline/tools}
+SRC_CONFIG=${SRC_CONFIG:-$HOME/.config/hexxus}
+DEST=/opt/client-monitor
+UNIT_DIR=/etc/systemd/system
+
+# slug | OnCalendar
+JOBS=(
+	"smithscale|*:0/30"
+	"lcst|*:0/30"
+	"lcs|*:0/30"
+)
+
+DRY_RUN=0
+ENABLE=0
+for arg in "$@"; do
+	case "$arg" in
+		--dry-run) DRY_RUN=1 ;;
+		--enable)  ENABLE=1 ;;
+		-h|--help) sed -n '3,21p' "$0"; exit 0 ;;
+		*) echo "unknown argument: $arg" >&2; exit 2 ;;
+	esac
+done
+
+run() {
+	if [[ $DRY_RUN -eq 1 ]]; then
+		echo "[dry-run] $*"
+	else
+		"$@"
+	fi
+}
+
+remote() {
+	if [[ $DRY_RUN -eq 1 ]]; then
+		echo "[dry-run] ssh $TARGET $*"
+	else
+		ssh -o BatchMode=yes "$TARGET" "$@"
+	fi
+}
+
+# --- preflight ----------------------------------------------------------------
+for f in client-send client-reply-monitor client_common.py; do
+	if [[ ! -f "$SRC_TOOLS/$f" ]]; then
+		echo "missing source file: $SRC_TOOLS/$f" >&2
+		exit 1
+	fi
+done
+
+if ! ssh -o BatchMode=yes -o ConnectTimeout=8 "$TARGET" true 2>/dev/null; then
+	echo "cannot reach $TARGET over ssh" >&2
+	exit 1
+fi
+
+# --- ship code ----------------------------------------------------------------
+remote "mkdir -p $DEST /root/.config/hexxus/clients /root/.local/state/hexxus"
+
+if [[ $DRY_RUN -eq 1 ]]; then
+	echo "[dry-run] rsync tools -> $TARGET:$DEST/"
+else
+	rsync -a --chmod=F755 \
+		"$SRC_TOOLS/client-send" \
+		"$SRC_TOOLS/client-reply-monitor" \
+		"$SRC_TOOLS/client_common.py" \
+		"$TARGET:$DEST/"
+fi
+
+# --- ship config --------------------------------------------------------------
+# Mailbox credentials. Skip any that do not exist locally.
+for mb in purelymail gmail; do
+	if [[ -f "$SRC_CONFIG/$mb.env" ]]; then
+		if [[ $DRY_RUN -eq 1 ]]; then
+			echo "[dry-run] rsync $mb.env -> $TARGET:/root/.config/hexxus/"
+		else
+			rsync -a --chmod=F600 "$SRC_CONFIG/$mb.env" "$TARGET:/root/.config/hexxus/"
+		fi
+	else
+		echo "note: $SRC_CONFIG/$mb.env not present locally, skipping"
+	fi
+done
+
+if [[ $DRY_RUN -eq 1 ]]; then
+	echo "[dry-run] rsync clients/*.env -> $TARGET:/root/.config/hexxus/clients/"
+else
+	rsync -a --chmod=F600 "$SRC_CONFIG/clients/" "$TARGET:/root/.config/hexxus/clients/"
+fi
+
+# --- generate units -----------------------------------------------------------
+for job in "${JOBS[@]}"; do
+	slug=${job%%|*}
+	cal=${job##*|}
+
+	if [[ ! -f "$SRC_CONFIG/clients/$slug.env" ]]; then
+		echo "note: no client config for '$slug', skipping unit"
+		continue
+	fi
+
+	service=$(cat <<-UNIT
+	[Unit]
+	Description=Reply monitor for ${slug}
+	After=network-online.target
+
+	[Service]
+	Type=oneshot
+	WorkingDirectory=${DEST}
+	EnvironmentFile=/root/.config/hexxus/telegram.env
+	Environment=HOME=/root
+	Environment=PATH=/usr/local/bin:/usr/bin:/bin
+	ExecStart=${DEST}/client-reply-monitor --client ${slug}
+	UNIT
+	)
+
+	timer=$(cat <<-UNIT
+	[Unit]
+	Description=Timer for ${slug} reply monitor
+
+	[Timer]
+	OnCalendar=${cal}
+	Persistent=true
+
+	[Install]
+	WantedBy=timers.target
+	UNIT
+	)
+
+	if [[ $DRY_RUN -eq 1 ]]; then
+		echo "[dry-run] write ${UNIT_DIR}/client-monitor-${slug}.{service,timer}"
+	else
+		printf '%s\n' "$service" | \
+			ssh -o BatchMode=yes "$TARGET" \
+			"cat > ${UNIT_DIR}/client-monitor-${slug}.service"
+		printf '%s\n' "$timer" | \
+			ssh -o BatchMode=yes "$TARGET" \
+			"cat > ${UNIT_DIR}/client-monitor-${slug}.timer"
+		echo "wrote units for ${slug}"
+	fi
+done
+
+remote "systemctl daemon-reload"
+
+if [[ $ENABLE -eq 1 ]]; then
+	for job in "${JOBS[@]}"; do
+		slug=${job%%|*}
+		[[ -f "$SRC_CONFIG/clients/$slug.env" ]] || continue
+		remote "systemctl enable --now client-monitor-${slug}.timer"
+	done
+	echo
+	echo "Enabled. A new client also needs its host state seeded, or it only warns:"
+	echo "  ssh $TARGET '$DEST/client-reply-monitor --client <slug> --seed'"
+else
+	echo
+	echo "Units staged but not enabled. Review, then:"
+	echo "  $0 --enable"
+fi
