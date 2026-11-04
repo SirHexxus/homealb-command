@@ -12,6 +12,7 @@
 #     ansible-playbook provision.yml --tags sandbox
 #     ansible-playbook provision.yml --tags guest
 #     ansible-playbook provision.yml --tags media
+#     ansible-playbook provision.yml --tags sophy_vpn
 #
 #   Aliases only:
 #     ansible-playbook provision.yml --tags aliases

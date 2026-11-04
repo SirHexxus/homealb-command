@@ -1,0 +1,97 @@
+---
+# SOPHY_VPN — WireGuard tunnel tun_wg1 for the Sophy tablets (Themis).
+#
+# The tablets keep this tunnel up everywhere, home included, so they get the
+# same reach on any network: the rules below mirror personal.yml. See
+# docs/themis-design-doc.md §7.4.
+#
+# Prerequisite (manual — pfsensible has no WireGuard module): tunnel tun_wg1
+# and its peers exist under VPN > WireGuard, and tun_wg1 is assigned as the
+# SOPHY_VPN interface with {{ pfsense_sophy_vpn_gateway }}/24.
+#
+# Rule order:
+#   WAN  Allow UDP {{ pfsense_sophy_vpn_port }} → (self) (tunnel handshake)
+#   1. Allow SOPHY_VPN → pfSense DNS (10.0.90.1:53)
+#   2. Allow SOPHY_VPN → PERSONAL (Themis on the ThinkPad, incl. MQTT :31000)
+#   3. Allow SOPHY_VPN → LAB_SERVICES (TCP)
+#   4. Allow SOPHY_VPN → MEDIA (TCP — Jellyfin)
+#   5. Block SOPHY_VPN → ALL_RFC1918
+#   6. Allow SOPHY_VPN → any (internet via the home WAN)
+
+- name: "SOPHY_VPN | Allow WAN → (self) UDP {{ pfsense_sophy_vpn_port }}"
+  pfsensible.core.pfsense_rule:
+    name: "Allow WireGuard sophy-vpn handshake"
+    action: pass
+    interface: wan
+    source: any
+    destination: "(self)"
+    destination_port: "{{ pfsense_sophy_vpn_port }}"
+    protocol: udp
+    state: present
+
+- name: "SOPHY_VPN | Allow SOPHY_VPN → pfSense DNS"
+  pfsensible.core.pfsense_rule:
+    name: "Allow Sophy VPN to DNS"
+    action: pass
+    interface: "{{ pfsense_sophy_vpn_interface }}"
+    source: any
+    destination: "{{ pfsense_sophy_vpn_gateway }}"
+    destination_port: 53
+    protocol: tcp/udp
+    after: top
+    state: present
+
+- name: "SOPHY_VPN | Allow SOPHY_VPN → PERSONAL"
+  pfsensible.core.pfsense_rule:
+    name: "Allow Sophy VPN to Personal"
+    action: pass
+    interface: "{{ pfsense_sophy_vpn_interface }}"
+    source: any
+    destination: "{{ pfsense_personal_subnet }}"
+    protocol: any
+    after: "Allow Sophy VPN to DNS"
+    state: present
+
+- name: "SOPHY_VPN | Allow SOPHY_VPN → LAB_SERVICES (TCP)"
+  pfsensible.core.pfsense_rule:
+    name: "Allow Sophy VPN to Lab Services"
+    action: pass
+    interface: "{{ pfsense_sophy_vpn_interface }}"
+    source: any
+    destination: "{{ pfsense_lab_services_subnet }}"
+    protocol: tcp
+    after: "Allow Sophy VPN to Personal"
+    state: present
+
+- name: "SOPHY_VPN | Allow SOPHY_VPN → MEDIA (TCP)"
+  pfsensible.core.pfsense_rule:
+    name: "Allow Sophy VPN to Media"
+    action: pass
+    interface: "{{ pfsense_sophy_vpn_interface }}"
+    source: any
+    destination: "{{ pfsense_media_subnet }}"
+    protocol: tcp
+    after: "Allow Sophy VPN to Lab Services"
+    state: present
+
+- name: "SOPHY_VPN | Block SOPHY_VPN → ALL_RFC1918"
+  pfsensible.core.pfsense_rule:
+    name: "Default Block Sophy VPN to other VLANs"
+    action: block
+    interface: "{{ pfsense_sophy_vpn_interface }}"
+    source: any
+    destination: ALL_RFC1918
+    protocol: any
+    after: "Allow Sophy VPN to Media"
+    state: present
+
+- name: "SOPHY_VPN | Allow SOPHY_VPN → any (internet outbound)"
+  pfsensible.core.pfsense_rule:
+    name: "Allow Sophy VPN to Internet"
+    action: pass
+    interface: "{{ pfsense_sophy_vpn_interface }}"
+    source: any
+    destination: any
+    protocol: any
+    after: "Default Block Sophy VPN to other VLANs"
+    state: present

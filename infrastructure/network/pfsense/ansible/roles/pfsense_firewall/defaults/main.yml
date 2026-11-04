@@ -29,3 +29,9 @@ pfsense_alias_management_denied: ""
 recon_vm_ip: "10.0.66.10"
 recon_workstation_ip: "10.0.10.68"   # wired VLAN 10 workstation — sole allowed source
 recon_provisioning_egress: false     # flip true ONLY while provisioning; false before detonation
+
+# SOPHY_VPN — WireGuard tun_wg1 for the Sophy tablets. See tasks/sophy_vpn.yml.
+pfsense_sophy_vpn_interface: "SOPHY_VPN"
+pfsense_sophy_vpn_subnet: "10.0.90.0/24"
+pfsense_sophy_vpn_gateway: "10.0.90.1"
+pfsense_sophy_vpn_port: 51821          # 51820 belongs to tun_wg0 (homelab-vpn)
