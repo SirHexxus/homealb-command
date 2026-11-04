@@ -260,26 +260,33 @@ Why not n8n or a separate LXC: both live on the rack, which goes dark for weeks 
 
 **The page holds one JWT, it does not re-authenticate per poll.** The page refreshes every 30 s, and `GET /state` originally called `login()` each time — one full auth round-trip per poll, ~2,880 a day from a single open tab, which buried the Headwind audit log under 99.3% `jwt.login` rows and made it worthless both as a security record and as an Iris feed (§7.6). The token now lives on the handler class behind a lock and is renewed only on a 401; measured at 1 login per 10 polls instead of 10. Retrying a `/switch` after a 401 is safe because `switch()` no-ops when a device already holds the target configuration.
 
-### 7.4 Off-home traffic: WireGuard back to home (queued)
+### 7.4 Off-home traffic: WireGuard back to home
 
-**Status: queued, not built.** Away from the house — grandparents, a hotel, a friend's Wi-Fi — the tablets should behave exactly as they do at home: same DNS, same firewall policy, same reach to Jellyfin and to Themis itself. The design is a full tunnel to pfSense that engages on every network except the home SSID.
+**Status: built 2026-11-04; lockdown deferred until after the rack move.** Away from the house — grandparents, a hotel, a friend's Wi-Fi — the tablets should behave exactly as they do at home: same DNS, same firewall policy, same reach to Jellyfin and to Themis itself. The design is a full tunnel to pfSense that stays up **on every network, home included**.
+
+An earlier draft engaged the tunnel everywhere except the home SSID, with Android's always-on lockdown on top. Those two contradict each other: lockdown blocks all traffic whenever the tunnel is down, so dropping the tunnel at home takes the tablet offline at home. Always-on everywhere removes the SSID logic, and with it the location permission Android requires before an app can read the SSID.
 
 | Layer | Component | Notes |
 |-------|-----------|-------|
-| Server | pfSense native WireGuard package, one tunnel, UDP 51820 forwarded on WAN, endpoint = the DDNS name | Tunnel subnet `10.0.90.0/24`; one peer per tablet. Lives in `infrastructure/network/pfsense/config.xml` like every other rule |
-| Policy | Firewall rules on the WG interface **mirror VLAN 20 (Personal)** | Away tablets get precisely the at-home reach: Orpheus, Themis (including MQTT `:31000`, so lock/unlock keeps working remotely), pfSense DNS, internet via the home WAN. The `themis.sirhexx.com` host override applies because DNS is pfSense's |
-| Client | **WG Tunnel** (FOSS; F-Droid / Play), not the stock WireGuard app | The official app has no network-awareness on Android. WG Tunnel adds auto-tunnel on any Wi-Fi except a trusted-SSID list, a kill switch, and start-on-boot. Home SSID → trusted; everything else → `AllowedIPs = 0.0.0.0/0` |
-| Lockdown | Android always-on VPN with "block connections without VPN" | Set over ADB (`settings put secure always_on_vpn_app` / `always_on_vpn_lockdown 1`) or by Device Owner. The child cannot disable it; tunnel down off-home means no traffic at all |
-| Headwind | WG Tunnel whitelisted in every Sophy configuration, icon hidden; location permission granted via a `grantPermissions` push (Android needs it to read the SSID) | Same permission mechanism as any Aurora-installed app |
+| Server | pfSense WireGuard package, tunnel `tun_wg1` (`sophy-vpn`), UDP **51821**, endpoint `vpn.sirhexx.com:51821` (wildcard DDNS) | Tunnel subnet `10.0.90.0/24`: gateway `.1`, sophy-01 `.11`, sophy-02 `.12`. Separate from the laptop tunnel `tun_wg0` (`homelab-vpn`, `10.99.0.0/24`, UDP 51820) so the two policies stay apart. Assigned as interface `SOPHY_VPN` (opt9), MTU 1420. Tunnel and peers are GUI-managed — `pfsensible.core` has no WireGuard module |
+| Policy | `roles/pfsense_firewall/tasks/sophy_vpn.yml` (tag `sophy_vpn`): rules on `SOPHY_VPN` **mirror VLAN 20 (Personal)**, plus the WAN pass for UDP 51821 | DNS to `10.0.90.1`, Personal (Themis on the ThinkPad, including MQTT `:31000`), Lab Services TCP, Media TCP, block RFC1918, internet via the home WAN. Outbound NAT (automatic) and the Unbound ACL pick up `10.0.90.0/24` from the assigned interface with no extra rule. The `themis.sirhexx.com` host override applies because DNS is pfSense's |
+| Client | **WG Tunnel** (`com.zaneschepke.wireguardautotunnel`, F-Droid build from the upstream GitHub release, installed over ADB) | Imported by QR code — ADB cannot write to shared storage on these tablets. `AllowedIPs = 0.0.0.0/0, ::/0` (IPv6 is captured and dropped rather than leaking around the tunnel), `DNS = 10.0.90.1`, `PersistentKeepalive = 25`, start on boot, no trusted SSIDs. Client configs live in `~/.config/themis/wg/` (0600), never in git |
+| Always-on | `secure always_on_vpn_app = com.zaneschepke.wireguardautotunnel`, applied by `bin/sophy-harden` | Android reads it at boot and restarts the tunnel after a crash or reboot |
+| Lockdown | `secure always_on_vpn_lockdown` — held at **0** by `bin/sophy-harden` | Deferred. See the risk below; flipping it is a one-line change to `sophy-harden` plus a run |
+| Device prompts | `ACTIVATE_VPN` appop `allow` and `POST_NOTIFICATIONS` granted, both in `bin/sophy-harden` | The Headwind launcher blocks the VPN consent dialog (`com.android.vpndialogs`) and the runtime-permission dialog (`com.google.android.permissioncontroller`) with "The package is not allowed", so both answers are set over ADB instead |
+| Headwind | WG Tunnel in the catalog as a preinstalled app (id 110), **Allow** in all six Sophy configurations; icon only in `Sophy: Admin` | The launcher closes apps that are not in the active configuration, so the VPN must be allowed in every mode, Locked included |
+| Themis host (PoC only) | Route `10.0.90.0/24 via 10.0.20.1` on the laptop's Wi-Fi profile, applied by `bin/incus-poc-up` | The ThinkPad is dual-homed (Wi-Fi on Personal, wired on Management with the default route). Without the route, replies to tunnel addresses leave the wired NIC with a Personal source and pfSense's anti-spoof rule drops them. Disappears with the move to LXC 111, which has one address |
 
 Accepted trade-offs, recorded so they are not rediscovered:
 
-- "Home" is an SSID match. Adequate for a child; not a defence against a deliberately spoofed SSID. Anyone able to do that has bigger levers.
+- At home the tunnel is still up: tablet traffic, Jellyfin included, is encrypted to pfSense and routed from `10.0.90.x` instead of arriving on VLAN 20. The rules mirror Personal, so reach is identical; the cost is pfSense CPU, which is small at tablet bitrates.
 - The peer private key lives on the tablet. Kiosk protects it in practice; rotate the peer on any lost or reset tablet.
 - Off-home throughput is bounded by the home upload; the children's Jellyfin users get a transcode ceiling.
-- Setup needs one more ADB session per tablet (Admin + the manual USB-debugging toggle), so it rides along with the next Admin trip rather than earning its own.
+- If the new ISP puts the WAN behind CGNAT, inbound UDP 51821 dies and the tunnel fails everywhere. Check before turning lockdown on.
 
-Tailscale with an exit node was considered and passed over: simpler key management, but it cannot express "off only at home", and WireGuard on pfSense keeps the perimeter self-hosted and in IaC, which is the standing principle.
+**Why lockdown waits.** pfSense is a VM on the rack. While the rack is dark for the ISP change and the closet move, the tunnel cannot come up. With lockdown on, the tablets would then have no network at all — Themis included, so they could not be switched to Admin remotely to undo it, and USB debugging is off outside Admin. Without lockdown, a down tunnel means traffic goes direct for a while. Turn lockdown on once the rack is back and the new WAN is confirmed reachable from outside.
+
+Tailscale with an exit node was considered and passed over: simpler key management, but WireGuard on pfSense keeps the perimeter self-hosted and in IaC, which is the standing principle.
 
 ### 7.5 Device-side hardening: the layer below the MDM
 
