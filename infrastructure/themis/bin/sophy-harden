@@ -31,6 +31,28 @@ Each entry below exists because something broke in production:
         slaved to the runtime permission, so `appops set` on it is silently a
         no-op (verified 2026-09-23). Runtime permissions go through pm.
 
+    secure / always_on_vpn_app, always_on_vpn_lockdown
+        2026-11-04. The tablets keep a WireGuard tunnel (WG Tunnel, tun_wg1 on
+        pfSense) up on every network, home included, so they get home policy
+        anywhere (design doc §7.4). Always-on makes Android restart the tunnel
+        on boot and after a crash. These are Settings.Secure values, read by
+        Android when the system starts: a change takes effect on the next
+        reboot. Lockdown ("block connections without VPN") is held at 0 on
+        purpose until after the rack move and the new ISP's WAN is confirmed
+        reachable: with the rack dark the tunnel cannot come up, and lockdown
+        would leave the tablets with no network at all, Themis included.
+
+    com.zaneschepke.wireguardautotunnel / ACTIVATE_VPN
+        2026-11-04. Android asks the user to approve any new VPN app through a
+        dialog owned by com.android.vpndialogs, and the Headwind launcher
+        blocks that package ("The package is not allowed"), so the consent can
+        never be given on the tablet. Setting the appop is that consent.
+        POST_NOTIFICATIONS is granted for the same reason: WG Tunnel requests
+        it before starting the tunnel's foreground service, and the
+        permission dialog (com.google.android.permissioncontroller) is
+        blocked the same way. Location stays denied: the tunnel is on
+        everywhere, so WG Tunnel never needs to read the SSID.
+
 Run this after any factory reset or re-enrollment, and after installing a new
 app that needs an entry. The tablet must be in Admin with USB debugging on
 (School sets no_debugging_features and kills ADB).
@@ -53,6 +75,9 @@ import sys
 # docstring. `kind` picks the mechanism:
 #   appop       cmd appops get/set     mode: allow | ignore | deny | default
 #   permission  pm grant/revoke        mode: granted | revoked
+#   setting     settings get/put       mode: the value; `package` holds the
+#                                      namespace (secure | global | system),
+#                                      `default` the value an unset key means
 HARDENING = (
     {
         'kind': 'appop',
@@ -75,6 +100,36 @@ HARDENING = (
         'mode': 'granted',
         'reason': 'pre-granted so no permission dialog reaches a child in kiosk',
     },
+    {
+        'kind': 'appop',
+        'package': 'com.zaneschepke.wireguardautotunnel',
+        'name': 'ACTIVATE_VPN',
+        'mode': 'allow',
+        'reason': 'VPN consent pre-approved; Headwind blocks the dialog (2026-11-04)',
+    },
+    {
+        'kind': 'permission',
+        'package': 'com.zaneschepke.wireguardautotunnel',
+        'name': 'android.permission.POST_NOTIFICATIONS',
+        'mode': 'granted',
+        'reason': 'tunnel service needs it; Headwind blocks the dialog (2026-11-04)',
+    },
+    {
+        'kind': 'setting',
+        'package': 'secure',
+        'name': 'always_on_vpn_app',
+        'mode': 'com.zaneschepke.wireguardautotunnel',
+        'default': None,
+        'reason': 'WireGuard home tunnel on every network (2026-11-04)',
+    },
+    {
+        'kind': 'setting',
+        'package': 'secure',
+        'name': 'always_on_vpn_lockdown',
+        'mode': '0',
+        'default': '0',
+        'reason': 'lockdown deferred until after the rack move (design doc §7.4)',
+    },
 )
 
 ADB_TIMEOUT_SECONDS = 20
@@ -86,6 +141,9 @@ NO_UID_PREFIX = 'Error: No UID'
 
 # `dumpsys package` when the package is not installed.
 NO_PACKAGE_PREFIX = 'Unable to find package'
+
+# `settings get` for a key that has never been written.
+SETTING_UNSET = 'null'
 
 
 # ── Errors ────────────────────────────────────────────────────────────────────
@@ -199,10 +257,30 @@ def set_permission(package: str, permission: str, mode: str, serial: str) -> Non
         raise AdbError(f'{verb} {permission} on {package} failed: {output or f"exit {code}"}')
 
 
+def get_setting(namespace: str, key: str, default: str | None, serial: str) -> str | None:
+    """Return a settings value, or `default` when the key is unset ("null")."""
+    code, output = adb(['shell', 'settings', 'get', namespace, key], serial)
+    if code != 0:
+        raise AdbError(f'reading {namespace} {key} failed: {output or f"exit {code}"}')
+    return default if output == SETTING_UNSET else output
+
+
+def set_setting(namespace: str, key: str, value: str, serial: str) -> None:
+    """Write a settings value, raising if the device rejects it."""
+    code, output = adb(['shell', 'settings', 'put', namespace, key, value], serial)
+    if code != 0 or output:
+        raise AdbError(f'setting {namespace} {key}={value} failed: {output or f"exit {code}"}')
+
+
 def read_state(entry: dict, serial: str) -> str | None:
     """Read the current value of one hardening entry."""
     if entry['kind'] == 'appop':
         return get_op(entry['package'], entry['name'], serial)
+    if entry['kind'] == 'setting':
+        # An unset key with no default reads as UNSET, not None: None means
+        # "nothing to reapply" and would skip an entry that does need writing.
+        current = get_setting(entry['package'], entry['name'], entry['default'], serial)
+        return SETTING_UNSET if current is None else current
     return get_permission(entry['package'], entry['name'], serial)
 
 
@@ -210,6 +288,8 @@ def write_state(entry: dict, serial: str) -> None:
     """Apply the wanted value of one hardening entry."""
     if entry['kind'] == 'appop':
         set_op(entry['package'], entry['name'], entry['mode'], serial)
+    elif entry['kind'] == 'setting':
+        set_setting(entry['package'], entry['name'], entry['mode'], serial)
     else:
         set_permission(entry['package'], entry['name'], entry['mode'], serial)
 
