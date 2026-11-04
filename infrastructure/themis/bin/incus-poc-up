@@ -38,6 +38,9 @@ readonly SWAPFILE='/swapfile'
 readonly SWAP_SIZE='4G'
 readonly IP_WAIT_SECONDS=60
 readonly STARTUP_DROPIN='/etc/systemd/system/incus-startup.service.d/start-daemon.conf'
+readonly PERSONAL_SUBNET='10.0.20.0/24'
+readonly PERSONAL_GATEWAY='10.0.20.1'
+readonly SOPHY_VPN_SUBNET='10.0.90.0/24'
 
 ################################################################################
 # Global Variables
@@ -233,6 +236,32 @@ ensure_proxy_device() {
 		"listen=tcp:0.0.0.0:$port" "connect=tcp:127.0.0.1:$port"
 }
 
+# The laptop is on two VLANs: Wi-Fi on PERSONAL (Themis's address, the one
+# the host override hands out) and wired on MANAGEMENT, which holds the
+# default route. Tablets on the WireGuard tunnel arrive from 10.0.90.x, which
+# is not on-link, so without this route Themis's replies leave through the
+# wired NIC with a PERSONAL source address and pfSense drops them as spoofed
+# (2026-11-04). Pin the tunnel subnet to the Wi-Fi profile so replies go back
+# the way they came. Gone after the rack move: LXC 111 has one address.
+ensure_vpn_return_route() {
+	local dev conn
+	dev="$(ip -o -4 addr show to "$PERSONAL_SUBNET" | awk '{print $2; exit}')"
+	if [[ -z "$dev" ]]; then
+		log_error "no interface on $PERSONAL_SUBNET; join the family Wi-Fi first"
+		return 1
+	fi
+	conn="$(nmcli -g GENERAL.CONNECTION device show "$dev")"
+	if nmcli -g ipv4.routes connection show "$conn" \
+		| grep -q "$SOPHY_VPN_SUBNET $PERSONAL_GATEWAY"; then
+		log_skip "route $SOPHY_VPN_SUBNET via $PERSONAL_GATEWAY already on '$conn'"
+		return 0
+	fi
+	log_info "Routing $SOPHY_VPN_SUBNET via $PERSONAL_GATEWAY on '$conn' ($dev)"
+	run nmcli connection modify "$conn" \
+		+ipv4.routes "$SOPHY_VPN_SUBNET $PERSONAL_GATEWAY" || return 1
+	run ip route replace "$SOPHY_VPN_SUBNET" via "$PERSONAL_GATEWAY" dev "$dev"
+}
+
 report() {
 	local ip
 	ip="$(container_ipv4 2> /dev/null)"
@@ -262,6 +291,7 @@ main() {
 	ensure_ssh || return 1
 	ensure_proxy_device https 443 || return 1
 	ensure_proxy_device mqtt 31000 || return 1
+	ensure_vpn_return_route || return 1
 	report
 }
 
