@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='us-ascii'?>
+<?xml version="1.0"?>
 <pfsense>
 	<version>24.0</version>
 	<lastchange></lastchange>
@@ -8,13 +8,13 @@
 		<domain>localdomain</domain>
 		<group>
 			<name>all</name>
-			<description>All Users</description>
+			<description><![CDATA[All Users]]></description>
 			<scope>system</scope>
 			<gid>1998</gid>
 		</group>
 		<group>
 			<name>admins</name>
-			<description>System Administrators</description>
+			<description><![CDATA[System Administrators]]></description>
 			<scope>system</scope>
 			<gid>1999</gid>
 			<member>0</member>
@@ -22,17 +22,17 @@
 		</group>
 		<user>
 			<name>admin</name>
-			<descr>System Administrator</descr>
+			<descr><![CDATA[System Administrator]]></descr>
 			<scope>system</scope>
 			<groupname>admins</groupname>
 			<uid>0</uid>
 			<priv>user-shell-access</priv>
-			<bcrypt-hash>REDACTED</bcrypt-hash>
 			<expires></expires>
 			<dashboardcolumns>2</dashboardcolumns>
 			<authorizedkeys>c3NoLWVkMjU1MTkgQUFBQUMzTnphQzFsWkRJMU5URTVBQUFBSUdEV0k3UE4xT2kzaEtxSHJTWE9lZU1KUmpZa2h1bCs4ZDlBa2h0SzZJaWMgamFtZXNAamFtZXMtbGFwdG9w</authorizedkeys>
 			<ipsecpsk></ipsecpsk>
 			<webguicss>pfSense.css</webguicss>
+			<bcrypt-hash>REDACTED</bcrypt-hash>
 		</user>
 		<nextuid>2000</nextuid>
 		<nextgid>2000</nextgid>
@@ -72,18 +72,19 @@
 		<acb>
 			<device_key>REDACTED</device_key>
 		</acb>
-		<statepolicy>if-bound</statepolicy>
+		<statepolicy><![CDATA[if-bound]]></statepolicy>
 		<maximumstates></maximumstates>
 		<aliasesresolveinterval></aliasesresolveinterval>
 		<maximumfrags></maximumfrags>
 		<reflectiontimeout></reflectiontimeout>
+		<earlyshellcmd>service wireguardd start</earlyshellcmd>
 	</system>
 	<interfaces>
 		<wan>
 			<if>vtnet0</if>
 			<blockpriv></blockpriv>
 			<blockbogons></blockbogons>
-			<descr>WAN</descr>
+			<descr><![CDATA[WAN]]></descr>
 			<alias-address></alias-address>
 			<alias-subnet>32</alias-subnet>
 			<spoofmac>3c:37:86:92:e4:35</spoofmac>
@@ -113,13 +114,13 @@
 		<lan>
 			<enable></enable>
 			<if>vtnet1</if>
-			<descr>MANAGEMENT</descr>
+			<descr><![CDATA[MANAGEMENT]]></descr>
 			<ipaddr>10.0.10.1</ipaddr>
 			<subnet>24</subnet>
 			<spoofmac></spoofmac>
 		</lan>
 		<opt1>
-			<descr>WORK</descr>
+			<descr><![CDATA[WORK]]></descr>
 			<if>vtnet1.30</if>
 			<enable></enable>
 			<ipaddr>10.0.30.1</ipaddr>
@@ -127,7 +128,7 @@
 			<spoofmac></spoofmac>
 		</opt1>
 		<opt2>
-			<descr>LAB_SERVICES</descr>
+			<descr><![CDATA[LAB_SERVICES]]></descr>
 			<if>vtnet1.50</if>
 			<enable></enable>
 			<ipaddr>10.0.50.1</ipaddr>
@@ -135,7 +136,7 @@
 			<spoofmac></spoofmac>
 		</opt2>
 		<opt3>
-			<descr>PERSONAL</descr>
+			<descr><![CDATA[PERSONAL]]></descr>
 			<if>vtnet1.20</if>
 			<enable></enable>
 			<spoofmac></spoofmac>
@@ -143,7 +144,7 @@
 			<subnet>24</subnet>
 		</opt3>
 		<opt4>
-			<descr>IoT</descr>
+			<descr><![CDATA[IoT]]></descr>
 			<if>vtnet1.40</if>
 			<enable></enable>
 			<ipaddr>10.0.40.1</ipaddr>
@@ -151,7 +152,7 @@
 			<spoofmac></spoofmac>
 		</opt4>
 		<opt5>
-			<descr>DMZ</descr>
+			<descr><![CDATA[DMZ]]></descr>
 			<if>vtnet1.60</if>
 			<enable></enable>
 			<spoofmac></spoofmac>
@@ -159,7 +160,7 @@
 			<subnet>24</subnet>
 		</opt5>
 		<opt6>
-			<descr>SANDBOX</descr>
+			<descr><![CDATA[SANDBOX]]></descr>
 			<if>vtnet1.66</if>
 			<enable></enable>
 			<spoofmac></spoofmac>
@@ -167,13 +168,30 @@
 			<subnet>24</subnet>
 		</opt6>
 		<opt7>
-			<descr>GUEST</descr>
+			<descr><![CDATA[GUEST]]></descr>
 			<if>vtnet1.70</if>
 			<enable></enable>
 			<spoofmac></spoofmac>
 			<ipaddr>10.0.70.1</ipaddr>
 			<subnet>24</subnet>
 		</opt7>
+		<opt8>
+			<descr><![CDATA[MEDIA]]></descr>
+			<if>vtnet1.80</if>
+			<enable></enable>
+			<spoofmac></spoofmac>
+			<ipaddr>10.0.80.1</ipaddr>
+			<subnet>24</subnet>
+		</opt8>
+		<opt9>
+			<descr><![CDATA[SOPHY_VPN]]></descr>
+			<if>tun_wg1</if>
+			<enable></enable>
+			<spoofmac></spoofmac>
+			<ipaddr>10.0.90.1</ipaddr>
+			<subnet>24</subnet>
+			<mtu>1420</mtu>
+		</opt9>
 	</interfaces>
 	<staticroutes></staticroutes>
 	<dhcpd>
@@ -220,7 +238,7 @@
 				<cid>helm-log</cid>
 				<ipaddr>10.0.10.25</ipaddr>
 				<hostname>helm-log</hostname>
-				<descr>Helm Server - Runs syslog-ng and vector</descr>
+				<descr><![CDATA[Helm Server - Runs syslog-ng and vector]]></descr>
 				<earlydnsregpolicy>default</earlydnsregpolicy>
 				<filename></filename>
 				<rootpath></rootpath>
@@ -405,7 +423,7 @@
 				<cid></cid>
 				<ipaddr>10.0.40.65</ipaddr>
 				<hostname>YoLink-Hub</hostname>
-				<descr>Hub for my YoLink Sensors</descr>
+				<descr><![CDATA[Hub for my YoLink Sensors]]></descr>
 				<earlydnsregpolicy>default</earlydnsregpolicy>
 				<filename></filename>
 				<rootpath></rootpath>
@@ -507,15 +525,15 @@
 			<target>10.0.60.10</target>
 			<local-port>80</local-port>
 			<interface>wan</interface>
-			<descr>Incoming HTTP to NGINX Reverse Proxies</descr>
+			<descr><![CDATA[Incoming HTTP to NGINX Reverse Proxies]]></descr>
 			<associated-rule-id>nat_69afc5fa83b510.35140480</associated-rule-id>
 			<updated>
 				<time>1773127162</time>
-				<username>admin@10.0.10.68 (Local Database)</username>
+				<username><![CDATA[admin@10.0.10.68 (Local Database)]]></username>
 			</updated>
 			<created>
 				<time>1773127162</time>
-				<username>admin@10.0.10.68 (Local Database)</username>
+				<username><![CDATA[admin@10.0.10.68 (Local Database)]]></username>
 			</created>
 		</rule>
 		<rule>
@@ -531,15 +549,15 @@
 			<target>10.0.60.10</target>
 			<local-port>443</local-port>
 			<interface>wan</interface>
-			<descr>Incoming HTTPS to NGINX Reverse Proxies</descr>
+			<descr><![CDATA[Incoming HTTPS to NGINX Reverse Proxies]]></descr>
 			<associated-rule-id>nat_69afc616cceec4.41196854</associated-rule-id>
 			<updated>
 				<time>1773127190</time>
-				<username>admin@10.0.10.68 (Local Database)</username>
+				<username><![CDATA[admin@10.0.10.68 (Local Database)]]></username>
 			</updated>
 			<created>
 				<time>1773127190</time>
-				<username>admin@10.0.10.68 (Local Database)</username>
+				<username><![CDATA[admin@10.0.10.68 (Local Database)]]></username>
 			</created>
 		</rule>
 	</nat>
@@ -561,7 +579,7 @@
 			<max-src-states></max-src-states>
 			<statetimeout></statetimeout>
 			<statepolicy></statepolicy>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<os></os>
 			<source>
 				<address>10.0.30.0/24</address>
@@ -571,14 +589,14 @@
 				<address>10.0.30.0/24</address>
 			</destination>
 			<log></log>
-			<descr>Block ALL internal networks from WORK</descr>
+			<descr><![CDATA[Block ALL internal networks from WORK]]></descr>
 			<created>
 				<time>1771120949</time>
-				<username>admin@10.0.10.100 (Local Database)</username>
+				<username><![CDATA[admin@10.0.10.100 (Local Database)]]></username>
 			</created>
 			<updated>
 				<time>1771122315</time>
-				<username>admin@10.0.10.100 (Local Database)</username>
+				<username><![CDATA[admin@10.0.10.100 (Local Database)]]></username>
 			</updated>
 		</rule>
 		<rule>
@@ -592,12 +610,12 @@
 				<address>10.0.60.10</address>
 				<port>80</port>
 			</destination>
-			<descr>NAT Incoming HTTP to NGINX Reverse Proxies</descr>
+			<descr><![CDATA[NAT Incoming HTTP to NGINX Reverse Proxies]]></descr>
 			<associated-rule-id>nat_69afc5fa83b510.35140480</associated-rule-id>
 			<tracker>1773127162</tracker>
 			<created>
 				<time>1773127162</time>
-				<username>NAT Port Forward</username>
+				<username><![CDATA[NAT Port Forward]]></username>
 			</created>
 		</rule>
 		<rule>
@@ -611,20 +629,114 @@
 				<address>10.0.60.10</address>
 				<port>443</port>
 			</destination>
-			<descr>NAT Incoming HTTPS to NGINX Reverse Proxies</descr>
+			<descr><![CDATA[NAT Incoming HTTPS to NGINX Reverse Proxies]]></descr>
 			<associated-rule-id>nat_69afc616cceec4.41196854</associated-rule-id>
 			<tracker>1773127190</tracker>
 			<created>
 				<time>1773127190</time>
-				<username>NAT Port Forward</username>
+				<username><![CDATA[NAT Port Forward]]></username>
 			</created>
 		</rule>
 		<rule>
-			<descr>Block MANAGEMENT to MANAGEMENT_DENIED</descr>
+			<type>pass</type>
+			<interface>wan</interface>
+			<ipprotocol>inet</ipprotocol>
+			<descr><![CDATA[Passed via EasyRule]]></descr>
+			<protocol>udp</protocol>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<network>(self)</network>
+				<port>51820</port>
+			</destination>
+			<created>
+				<time>1784995792</time>
+				<username><![CDATA[EasyRule]]></username>
+			</created>
+			<tracker>1784995792</tracker>
+		</rule>
+		<rule>
+			<descr><![CDATA[Allow WireGuard sophy-vpn handshake]]></descr>
+			<interface>wan</interface>
+			<type>pass</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<network>(self)</network>
+				<port>51821</port>
+			</destination>
+			<protocol>udp</protocol>
+			<id></id>
+			<tracker>1793809278</tracker>
+			<created>
+				<time>1793809278</time>
+				<username><![CDATA[root@10.0.10.68 52946 22]]></username>
+			</created>
+			<updated>
+				<time>1793809278</time>
+				<username><![CDATA[root@10.0.10.68 52946 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Allow workstation to RE-LAB VMs SSH]]></descr>
+			<interface>lan</interface>
+			<type>pass</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<address>10.0.10.68</address>
+			</source>
+			<destination>
+				<address>RE_LAB_HOSTS</address>
+				<port>22</port>
+			</destination>
+			<protocol>tcp</protocol>
+			<id></id>
+			<tracker>1792781637</tracker>
+			<created>
+				<time>1792781637</time>
+				<username><![CDATA[root@10.0.10.68 38828 22]]></username>
+			</created>
+			<updated>
+				<time>1792781637</time>
+				<username><![CDATA[root@10.0.10.68 38828 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Allow workstation to RECON VM SSH]]></descr>
+			<interface>lan</interface>
+			<type>pass</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<address>10.0.10.68</address>
+			</source>
+			<destination>
+				<address>10.0.66.10</address>
+				<port>22</port>
+			</destination>
+			<protocol>tcp</protocol>
+			<id></id>
+			<tracker>1784757264</tracker>
+			<created>
+				<time>1784757264</time>
+				<username><![CDATA[root@10.0.10.68 36196 22]]></username>
+			</created>
+			<updated>
+				<time>1784757264</time>
+				<username><![CDATA[root@10.0.10.68 36196 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Block MANAGEMENT to MANAGEMENT_DENIED]]></descr>
 			<interface>lan</interface>
 			<type>block</type>
 			<ipprotocol>inet</ipprotocol>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<source>
 				<any></any>
 			</source>
@@ -635,19 +747,19 @@
 			<tracker>1773085107</tracker>
 			<created>
 				<time>1773085107</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</created>
 			<updated>
 				<time>1773085107</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</updated>
 		</rule>
 		<rule>
-			<descr>Allow MANAGEMENT to all</descr>
+			<descr><![CDATA[Allow MANAGEMENT to all]]></descr>
 			<interface>lan</interface>
 			<type>pass</type>
 			<ipprotocol>inet</ipprotocol>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<source>
 				<any></any>
 			</source>
@@ -658,11 +770,11 @@
 			<tracker>1773085107</tracker>
 			<created>
 				<time>1773085107</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</created>
 			<updated>
 				<time>1773085107</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</updated>
 		</rule>
 		<rule>
@@ -679,7 +791,7 @@
 			<max-src-states></max-src-states>
 			<statetimeout></statetimeout>
 			<statepolicy></statepolicy>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<os></os>
 			<source>
 				<network>lan</network>
@@ -687,20 +799,20 @@
 			<destination>
 				<any></any>
 			</destination>
-			<descr>Allow LAN to Internet</descr>
+			<descr><![CDATA[Allow LAN to Internet]]></descr>
 			<created>
 				<time>1771105893</time>
-				<username>admin@10.0.10.100 (Local Database)</username>
+				<username><![CDATA[admin@10.0.10.100 (Local Database)]]></username>
 			</created>
 			<updated>
 				<time>1771107164</time>
-				<username>admin@10.0.10.100 (Local Database)</username>
+				<username><![CDATA[admin@10.0.10.100 (Local Database)]]></username>
 			</updated>
 		</rule>
 		<rule>
 			<type>pass</type>
 			<ipprotocol>inet</ipprotocol>
-			<descr>Default allow LAN to any rule</descr>
+			<descr><![CDATA[Default allow LAN to any rule]]></descr>
 			<interface>lan</interface>
 			<tracker>0100000101</tracker>
 			<source>
@@ -713,7 +825,7 @@
 		<rule>
 			<type>pass</type>
 			<ipprotocol>inet6</ipprotocol>
-			<descr>Default allow LAN IPv6 to any rule</descr>
+			<descr><![CDATA[Default allow LAN IPv6 to any rule]]></descr>
 			<interface>lan</interface>
 			<tracker>0100000102</tracker>
 			<source>
@@ -724,11 +836,11 @@
 			</destination>
 		</rule>
 		<rule>
-			<descr>Allow MANAGEMENT to GUEST</descr>
+			<descr><![CDATA[Allow MANAGEMENT to GUEST]]></descr>
 			<interface>lan</interface>
 			<type>pass</type>
 			<ipprotocol>inet</ipprotocol>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<source>
 				<any></any>
 			</source>
@@ -739,19 +851,19 @@
 			<tracker>1773081516</tracker>
 			<created>
 				<time>1773081516</time>
-				<username>root@10.0.10.68 48156 22</username>
+				<username><![CDATA[root@10.0.10.68 48156 22]]></username>
 			</created>
 			<updated>
 				<time>1773081516</time>
-				<username>root@10.0.10.68 48156 22</username>
+				<username><![CDATA[root@10.0.10.68 48156 22]]></username>
 			</updated>
 		</rule>
 		<rule>
-			<descr>Allow MANAGEMENT to LAB_SERVICES</descr>
+			<descr><![CDATA[Allow MANAGEMENT to LAB_SERVICES]]></descr>
 			<interface>lan</interface>
 			<type>pass</type>
 			<ipprotocol>inet</ipprotocol>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<source>
 				<any></any>
 			</source>
@@ -762,19 +874,53 @@
 			<tracker>1773085110</tracker>
 			<created>
 				<time>1773085110</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</created>
 			<updated>
 				<time>1773085110</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</updated>
 		</rule>
 		<rule>
-			<descr>Give WORK access to its own gateway</descr>
+			<type>pass</type>
+			<interface>WireGuard</interface>
+			<ipprotocol>inet</ipprotocol>
+			<descr><![CDATA[Passed via EasyRule]]></descr>
+			<source>
+				<address>10.99.0.0/24</address>
+			</source>
+			<destination>
+				<address>10.0.10.0/24</address>
+			</destination>
+			<created>
+				<time>1784995792</time>
+				<username><![CDATA[EasyRule]]></username>
+			</created>
+			<tracker>1784995792</tracker>
+		</rule>
+		<rule>
+			<type>pass</type>
+			<interface>WireGuard</interface>
+			<ipprotocol>inet</ipprotocol>
+			<descr><![CDATA[Passed via EasyRule]]></descr>
+			<source>
+				<address>10.99.0.0/24</address>
+			</source>
+			<destination>
+				<address>10.0.80.0/24</address>
+			</destination>
+			<created>
+				<time>1784995792</time>
+				<username><![CDATA[EasyRule]]></username>
+			</created>
+			<tracker>1784995792</tracker>
+		</rule>
+		<rule>
+			<descr><![CDATA[Give WORK access to its own gateway]]></descr>
 			<interface>opt1</interface>
 			<type>pass</type>
 			<ipprotocol>inet</ipprotocol>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<source>
 				<any></any>
 			</source>
@@ -786,11 +932,11 @@
 			<tracker>1773085108</tracker>
 			<created>
 				<time>1773085108</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</created>
 			<updated>
 				<time>1773085108</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</updated>
 		</rule>
 		<rule>
@@ -807,7 +953,7 @@
 			<max-src-states></max-src-states>
 			<statetimeout></statetimeout>
 			<statepolicy></statepolicy>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<os></os>
 			<source>
 				<any></any>
@@ -815,14 +961,14 @@
 			<destination>
 				<address>ALL_RFC1918</address>
 			</destination>
-			<descr>Block Work from Internal Networks</descr>
+			<descr><![CDATA[Block Work from Internal Networks]]></descr>
 			<created>
 				<time>1771112758</time>
-				<username>admin@10.0.10.100 (Local Database)</username>
+				<username><![CDATA[admin@10.0.10.100 (Local Database)]]></username>
 			</created>
 			<updated>
 				<time>1773085108</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</updated>
 		</rule>
 		<rule>
@@ -839,7 +985,7 @@
 			<max-src-states></max-src-states>
 			<statetimeout></statetimeout>
 			<statepolicy></statepolicy>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<os></os>
 			<source>
 				<any></any>
@@ -847,14 +993,14 @@
 			<destination>
 				<any></any>
 			</destination>
-			<descr>Allow Work to Internet</descr>
+			<descr><![CDATA[Allow Work to Internet]]></descr>
 			<created>
 				<time>1771112566</time>
-				<username>admin@10.0.10.100 (Local Database)</username>
+				<username><![CDATA[admin@10.0.10.100 (Local Database)]]></username>
 			</created>
 			<updated>
 				<time>1773085109</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</updated>
 		</rule>
 		<rule>
@@ -871,7 +1017,7 @@
 			<max-src-states></max-src-states>
 			<statetimeout></statetimeout>
 			<statepolicy></statepolicy>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<os></os>
 			<source>
 				<any></any>
@@ -879,22 +1025,22 @@
 			<destination>
 				<address>RFC1918_excluding_LAB_SERVICES</address>
 			</destination>
-			<descr>Block Lab Services to Other Internal Networks</descr>
+			<descr><![CDATA[Block Lab Services to Other Internal Networks]]></descr>
 			<updated>
 				<time>1773085109</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</updated>
 			<created>
 				<time>1771229667</time>
-				<username>admin@10.0.10.100 (Local Database)</username>
+				<username><![CDATA[admin@10.0.10.100 (Local Database)]]></username>
 			</created>
 		</rule>
 		<rule>
-			<descr>Allow Lab Services to Internet</descr>
+			<descr><![CDATA[Allow Lab Services to Internet]]></descr>
 			<interface>opt2</interface>
 			<type>pass</type>
 			<ipprotocol>inet</ipprotocol>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<source>
 				<any></any>
 			</source>
@@ -905,11 +1051,11 @@
 			<tracker>1773085110</tracker>
 			<created>
 				<time>1773085110</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</created>
 			<updated>
 				<time>1773085110</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</updated>
 		</rule>
 		<rule>
@@ -926,7 +1072,7 @@
 			<max-src-states></max-src-states>
 			<statetimeout></statetimeout>
 			<statepolicy></statepolicy>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<os></os>
 			<source>
 				<address>10.0.10.0/24</address>
@@ -935,14 +1081,14 @@
 				<network>opt2</network>
 			</destination>
 			<log></log>
-			<descr>Allow Management to Lab Services</descr>
+			<descr><![CDATA[Allow Management to Lab Services]]></descr>
 			<created>
 				<time>1771292085</time>
-				<username>admin@10.0.10.100 (Local Database)</username>
+				<username><![CDATA[admin@10.0.10.100 (Local Database)]]></username>
 			</created>
 			<updated>
 				<time>1771292384</time>
-				<username>admin@10.0.10.100 (Local Database)</username>
+				<username><![CDATA[admin@10.0.10.100 (Local Database)]]></username>
 			</updated>
 		</rule>
 		<rule>
@@ -959,7 +1105,7 @@
 			<max-src-states></max-src-states>
 			<statetimeout></statetimeout>
 			<statepolicy></statepolicy>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<os></os>
 			<source>
 				<any></any>
@@ -967,14 +1113,14 @@
 			<destination>
 				<address>10.0.20.0/24</address>
 			</destination>
-			<descr>Allow Personal to Itself</descr>
+			<descr><![CDATA[Allow Personal to Itself]]></descr>
 			<created>
 				<time>1771314992</time>
-				<username>admin@10.0.10.100 (Local Database)</username>
+				<username><![CDATA[admin@10.0.10.100 (Local Database)]]></username>
 			</created>
 			<updated>
 				<time>1773085111</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</updated>
 		</rule>
 		<rule>
@@ -991,7 +1137,7 @@
 			<max-src-states></max-src-states>
 			<statetimeout></statetimeout>
 			<statepolicy></statepolicy>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<os></os>
 			<protocol>tcp</protocol>
 			<source>
@@ -1000,38 +1146,38 @@
 			<destination>
 				<address>10.0.50.0/24</address>
 			</destination>
-			<descr>Allow Personal to Lab Services</descr>
+			<descr><![CDATA[Allow Personal to Lab Services]]></descr>
 			<created>
 				<time>1771292731</time>
-				<username>admin@10.0.10.100 (Local Database)</username>
+				<username><![CDATA[admin@10.0.10.100 (Local Database)]]></username>
 			</created>
 			<updated>
 				<time>1773085111</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</updated>
 		</rule>
 		<rule>
-			<id></id>
-			<tracker>1773818613</tracker>
-			<type>pass</type>
+			<descr><![CDATA[Allow Personal to Media]]></descr>
 			<interface>opt3</interface>
+			<type>pass</type>
 			<ipprotocol>inet</ipprotocol>
-			<protocol>tcp</protocol>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<source>
 				<any></any>
 			</source>
 			<destination>
 				<address>10.0.80.0/24</address>
 			</destination>
-			<descr>Allow Personal to Media</descr>
+			<protocol>tcp</protocol>
+			<id></id>
+			<tracker>1773818613</tracker>
 			<created>
 				<time>1773818613</time>
-				<username>root@10.0.10.68 43716 22</username>
+				<username><![CDATA[root@10.0.10.68 43716 22]]></username>
 			</created>
 			<updated>
 				<time>1773818613</time>
-				<username>root@10.0.10.68 43716 22</username>
+				<username><![CDATA[root@10.0.10.68 43716 22]]></username>
 			</updated>
 		</rule>
 		<rule>
@@ -1048,7 +1194,7 @@
 			<max-src-states></max-src-states>
 			<statetimeout></statetimeout>
 			<statepolicy></statepolicy>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<os></os>
 			<source>
 				<any></any>
@@ -1056,14 +1202,14 @@
 			<destination>
 				<address>ALL_RFC1918</address>
 			</destination>
-			<descr>Default Block Personal to other VLANs</descr>
+			<descr><![CDATA[Default Block Personal to other VLANs]]></descr>
 			<created>
 				<time>1771313764</time>
-				<username>admin@10.0.10.100 (Local Database)</username>
+				<username><![CDATA[admin@10.0.10.100 (Local Database)]]></username>
 			</created>
 			<updated>
 				<time>1773085112</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</updated>
 		</rule>
 		<rule>
@@ -1080,7 +1226,7 @@
 			<max-src-states></max-src-states>
 			<statetimeout></statetimeout>
 			<statepolicy></statepolicy>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<os></os>
 			<source>
 				<any></any>
@@ -1088,14 +1234,14 @@
 			<destination>
 				<any></any>
 			</destination>
-			<descr>Allow Personal to Internet</descr>
+			<descr><![CDATA[Allow Personal to Internet]]></descr>
 			<created>
 				<time>1771292797</time>
-				<username>admin@10.0.10.100 (Local Database)</username>
+				<username><![CDATA[admin@10.0.10.100 (Local Database)]]></username>
 			</created>
 			<updated>
 				<time>1773085112</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</updated>
 		</rule>
 		<rule>
@@ -1112,7 +1258,7 @@
 			<max-src-states></max-src-states>
 			<statetimeout></statetimeout>
 			<statepolicy></statepolicy>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<os></os>
 			<source>
 				<any></any>
@@ -1120,14 +1266,14 @@
 			<destination>
 				<address>ALL_RFC1918</address>
 			</destination>
-			<descr>Block IoT from accessing other VLANs</descr>
+			<descr><![CDATA[Block IoT from accessing other VLANs]]></descr>
 			<created>
 				<time>1771800795</time>
-				<username>admin@10.0.10.100 (Local Database)</username>
+				<username><![CDATA[admin@10.0.10.100 (Local Database)]]></username>
 			</created>
 			<updated>
 				<time>1773085113</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</updated>
 		</rule>
 		<rule>
@@ -1144,7 +1290,7 @@
 			<max-src-states></max-src-states>
 			<statetimeout></statetimeout>
 			<statepolicy></statepolicy>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<os></os>
 			<source>
 				<any></any>
@@ -1152,210 +1298,476 @@
 			<destination>
 				<any></any>
 			</destination>
-			<descr>Allow IoT to Internet</descr>
+			<descr><![CDATA[Allow IoT to Internet]]></descr>
 			<updated>
 				<time>1773085114</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</updated>
 			<created>
 				<time>1771800852</time>
-				<username>admin@10.0.10.100 (Local Database)</username>
+				<username><![CDATA[admin@10.0.10.100 (Local Database)]]></username>
 			</created>
 		</rule>
 		<rule>
-			<descr>Allow DMZ to Umami</descr>
-		<interface>opt5</interface>
-		<type>pass</type>
-		<ipprotocol>inet</ipprotocol>
-		<statetype>keep state</statetype>
-		<source>
-				<any></any>
-		</source>
-		<destination>
+			<id></id>
+			<tracker>1773165678</tracker>
+			<type>pass</type>
+			<interface>opt5</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tag></tag>
+			<tagged></tagged>
+			<max></max>
+			<max-src-nodes></max-src-nodes>
+			<max-src-conn></max-src-conn>
+			<max-src-states></max-src-states>
+			<statetimeout></statetimeout>
+			<statepolicy></statepolicy>
+			<statetype><![CDATA[keep state]]></statetype>
+			<os></os>
+			<protocol>tcp</protocol>
+			<source>
+				<address>10.0.60.10</address>
+			</source>
+			<destination>
 				<address>10.0.50.18</address>
-			<port>3000</port>
-		</destination>
-		<protocol>tcp</protocol>
-		<id></id>
-		<tracker>1773165678</tracker>
-	<created>
+				<port>3000</port>
+			</destination>
+			<descr><![CDATA[Allow Ariadne nginx &rarr; Umami]]></descr>
+			<created>
 				<time>1773165678</time>
-			<username>root@10.0.10.68 50298 22</username>
-		</created>
-		<updated>
-				<time>1773166965</time>
-			<username>root@10.0.10.68 46886 22</username>
-		</updated>
-	</rule>
-		<rule>
-			<descr>Block DMZ to MANAGEMENT</descr>
-			<interface>opt5</interface>
-			<type>block</type>
-			<ipprotocol>inet</ipprotocol>
-			<statetype>keep state</statetype>
-			<source>
-				<any></any>
-		</source>
-			<destination>
-				<address>10.0.10.0/24</address>
-		</destination>
-			<id></id>
-			<tracker>1773080514</tracker>
-	<created>
-				<time>1773080514</time>
-				<username>root@10.0.10.68 42626 22</username>
+				<username><![CDATA[root@10.0.10.68 50298 22]]></username>
 			</created>
 			<updated>
-				<time>1773165678</time>
-				<username>root@10.0.10.68 50298 22</username>
+				<time>1773819063</time>
+				<username><![CDATA[root@10.0.10.68 55760 22]]></username>
 			</updated>
 		</rule>
 		<rule>
-			<descr>Block DMZ to PERSONAL</descr>
-			<interface>opt5</interface>
-			<type>block</type>
-			<ipprotocol>inet</ipprotocol>
-			<statetype>keep state</statetype>
-			<source>
-				<any></any>
-		</source>
-			<destination>
-				<address>10.0.20.0/24</address>
-		</destination>
 			<id></id>
-			<tracker>1773080513</tracker>
-	<created>
-				<time>1773080513</time>
-				<username>root@10.0.10.68 42626 22</username>
+			<tracker>1773189750</tracker>
+			<type>pass</type>
+			<interface>opt5</interface>
+			<ipprotocol>inet</ipprotocol>
+			<tag></tag>
+			<tagged></tagged>
+			<max></max>
+			<max-src-nodes></max-src-nodes>
+			<max-src-conn></max-src-conn>
+			<max-src-states></max-src-states>
+			<statetimeout></statetimeout>
+			<statepolicy></statepolicy>
+			<statetype><![CDATA[keep state]]></statetype>
+			<os></os>
+			<protocol>tcp</protocol>
+			<source>
+				<address>10.0.60.10</address>
+			</source>
+			<destination>
+				<address>10.0.10.25</address>
+				<port>2586</port>
+			</destination>
+			<descr><![CDATA[Allow Ariadne nginx &rarr; helm-log ntfy]]></descr>
+			<created>
+				<time>1773189750</time>
+				<username><![CDATA[admin@10.0.10.68 (Local Database)]]></username>
 			</created>
 			<updated>
-				<time>1773165679</time>
-				<username>root@10.0.10.68 50298 22</username>
+				<time>1773819064</time>
+				<username><![CDATA[root@10.0.10.68 55760 22]]></username>
 			</updated>
 		</rule>
 		<rule>
-			<descr>Block DMZ to WORK</descr>
-			<interface>opt5</interface>
-			<type>block</type>
-			<ipprotocol>inet</ipprotocol>
-			<statetype>keep state</statetype>
-			<source>
-				<any></any>
-		</source>
-			<destination>
-				<address>10.0.30.0/24</address>
-		</destination>
-			<id></id>
-			<tracker>1773080513</tracker>
-	<created>
-				<time>1773080513</time>
-				<username>root@10.0.10.68 42626 22</username>
-			</created>
-			<updated>
-				<time>1773165679</time>
-				<username>root@10.0.10.68 50298 22</username>
-			</updated>
-		</rule>
-		<rule>
-			<descr>Block DMZ to IOT</descr>
-			<interface>opt5</interface>
-			<type>block</type>
-			<ipprotocol>inet</ipprotocol>
-			<statetype>keep state</statetype>
-			<source>
-				<any></any>
-		</source>
-			<destination>
-				<address>10.0.40.0/24</address>
-		</destination>
-			<id></id>
-			<tracker>1773080512</tracker>
-	<created>
-				<time>1773080512</time>
-				<username>root@10.0.10.68 42626 22</username>
-			</created>
-			<updated>
-				<time>1773165680</time>
-				<username>root@10.0.10.68 50298 22</username>
-			</updated>
-		</rule>
-		<rule>
-			<descr>Block DMZ to LAB_SERVICES</descr>
-			<interface>opt5</interface>
-			<type>block</type>
-			<ipprotocol>inet</ipprotocol>
-			<statetype>keep state</statetype>
-			<source>
-				<any></any>
-		</source>
-			<destination>
-				<address>10.0.50.0/24</address>
-		</destination>
-			<id></id>
-			<tracker>1773080512</tracker>
-	<created>
-				<time>1773080512</time>
-				<username>root@10.0.10.68 42626 22</username>
-			</created>
-			<updated>
-				<time>1773165680</time>
-				<username>root@10.0.10.68 50298 22</username>
-			</updated>
-		</rule>
-		<rule>
-			<descr>Allow DMZ DNS</descr>
+			<descr><![CDATA[Allow Ariadne &rarr; Jellyfin]]></descr>
 			<interface>opt5</interface>
 			<type>pass</type>
 			<ipprotocol>inet</ipprotocol>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<address>10.0.60.10</address>
+			</source>
+			<destination>
+				<address>10.0.80.5</address>
+				<port>30013</port>
+			</destination>
+			<protocol>tcp</protocol>
+			<id></id>
+			<tracker>1773818621</tracker>
+			<created>
+				<time>1773818621</time>
+				<username><![CDATA[root@10.0.10.68 43716 22]]></username>
+			</created>
+			<updated>
+				<time>1773819064</time>
+				<username><![CDATA[root@10.0.10.68 55760 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Allow Ariadne &rarr; ABS]]></descr>
+			<interface>opt5</interface>
+			<type>pass</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<address>10.0.60.10</address>
+			</source>
+			<destination>
+				<address>10.0.80.5</address>
+				<port>30067</port>
+			</destination>
+			<protocol>tcp</protocol>
+			<id></id>
+			<tracker>1773818621</tracker>
+			<created>
+				<time>1773818621</time>
+				<username><![CDATA[root@10.0.10.68 43716 22]]></username>
+			</created>
+			<updated>
+				<time>1773819065</time>
+				<username><![CDATA[root@10.0.10.68 55760 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Allow Ariadne &rarr; Navidrome]]></descr>
+			<interface>opt5</interface>
+			<type>pass</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<address>10.0.60.10</address>
+			</source>
+			<destination>
+				<address>10.0.80.5</address>
+				<port>30043</port>
+			</destination>
+			<protocol>tcp</protocol>
+			<id></id>
+			<tracker>1773818622</tracker>
+			<created>
+				<time>1773818622</time>
+				<username><![CDATA[root@10.0.10.68 43716 22]]></username>
+			</created>
+			<updated>
+				<time>1773819065</time>
+				<username><![CDATA[root@10.0.10.68 55760 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Allow Ariadne &rarr; CalibreWeb]]></descr>
+			<interface>opt5</interface>
+			<type>pass</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<address>10.0.60.10</address>
+			</source>
+			<destination>
+				<address>10.0.80.5</address>
+				<port>31067</port>
+			</destination>
+			<protocol>tcp</protocol>
+			<id></id>
+			<tracker>1773818622</tracker>
+			<created>
+				<time>1773818622</time>
+				<username><![CDATA[root@10.0.10.68 43716 22]]></username>
+			</created>
+			<updated>
+				<time>1773819066</time>
+				<username><![CDATA[root@10.0.10.68 55760 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Allow Ariadne &rarr; Jellyseerr]]></descr>
+			<interface>opt5</interface>
+			<type>pass</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<address>10.0.60.10</address>
+			</source>
+			<destination>
+				<address>10.0.80.5</address>
+				<port>30042</port>
+			</destination>
+			<protocol>tcp</protocol>
+			<id></id>
+			<tracker>1773818623</tracker>
+			<created>
+				<time>1773818623</time>
+				<username><![CDATA[root@10.0.10.68 43716 22]]></username>
+			</created>
+			<updated>
+				<time>1773819066</time>
+				<username><![CDATA[root@10.0.10.68 55760 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Allow Ariadne &rarr; Immich]]></descr>
+			<interface>opt5</interface>
+			<type>pass</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<address>10.0.60.10</address>
+			</source>
+			<destination>
+				<address>10.0.80.5</address>
+				<port>30041</port>
+			</destination>
+			<protocol>tcp</protocol>
+			<id></id>
+			<tracker>1773818623</tracker>
+			<created>
+				<time>1773818623</time>
+				<username><![CDATA[root@10.0.10.68 43716 22]]></username>
+			</created>
+			<updated>
+				<time>1773819067</time>
+				<username><![CDATA[root@10.0.10.68 55760 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Allow Ariadne &rarr; Vaultwarden]]></descr>
+			<interface>opt5</interface>
+			<type>pass</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<address>10.0.60.10</address>
+			</source>
+			<destination>
+				<address>10.0.80.5</address>
+				<port>30032</port>
+			</destination>
+			<protocol>tcp</protocol>
+			<id></id>
+			<tracker>1773818624</tracker>
+			<created>
+				<time>1773818624</time>
+				<username><![CDATA[root@10.0.10.68 43716 22]]></username>
+			</created>
+			<updated>
+				<time>1773819067</time>
+				<username><![CDATA[root@10.0.10.68 55760 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Allow Ariadne &rarr; n8n]]></descr>
+			<interface>opt5</interface>
+			<type>pass</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<address>10.0.60.10</address>
+			</source>
+			<destination>
+				<address>10.0.50.13</address>
+				<port>5678</port>
+			</destination>
+			<protocol>tcp</protocol>
+			<id></id>
+			<tracker>1773818624</tracker>
+			<created>
+				<time>1773818624</time>
+				<username><![CDATA[root@10.0.10.68 43716 22]]></username>
+			</created>
+			<updated>
+				<time>1773819068</time>
+				<username><![CDATA[root@10.0.10.68 55760 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Block DMZ to MANAGEMENT]]></descr>
+			<interface>opt5</interface>
+			<type>block</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
 			<source>
 				<any></any>
-		</source>
+			</source>
+			<destination>
+				<address>10.0.10.0/24</address>
+			</destination>
+			<id></id>
+			<tracker>1773080514</tracker>
+			<created>
+				<time>1773080514</time>
+				<username><![CDATA[root@10.0.10.68 42626 22]]></username>
+			</created>
+			<updated>
+				<time>1773819059</time>
+				<username><![CDATA[root@10.0.10.68 55760 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Block DMZ to PERSONAL]]></descr>
+			<interface>opt5</interface>
+			<type>block</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<address>10.0.20.0/24</address>
+			</destination>
+			<id></id>
+			<tracker>1773080513</tracker>
+			<created>
+				<time>1773080513</time>
+				<username><![CDATA[root@10.0.10.68 42626 22]]></username>
+			</created>
+			<updated>
+				<time>1773819059</time>
+				<username><![CDATA[root@10.0.10.68 55760 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Block DMZ to WORK]]></descr>
+			<interface>opt5</interface>
+			<type>block</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<address>10.0.30.0/24</address>
+			</destination>
+			<id></id>
+			<tracker>1773080513</tracker>
+			<created>
+				<time>1773080513</time>
+				<username><![CDATA[root@10.0.10.68 42626 22]]></username>
+			</created>
+			<updated>
+				<time>1773819060</time>
+				<username><![CDATA[root@10.0.10.68 55760 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Block DMZ to IOT]]></descr>
+			<interface>opt5</interface>
+			<type>block</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<address>10.0.40.0/24</address>
+			</destination>
+			<id></id>
+			<tracker>1773080512</tracker>
+			<created>
+				<time>1773080512</time>
+				<username><![CDATA[root@10.0.10.68 42626 22]]></username>
+			</created>
+			<updated>
+				<time>1773819061</time>
+				<username><![CDATA[root@10.0.10.68 55760 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Block DMZ to LAB_SERVICES]]></descr>
+			<interface>opt5</interface>
+			<type>block</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<address>10.0.50.0/24</address>
+			</destination>
+			<id></id>
+			<tracker>1773080512</tracker>
+			<created>
+				<time>1773080512</time>
+				<username><![CDATA[root@10.0.10.68 42626 22]]></username>
+			</created>
+			<updated>
+				<time>1773819061</time>
+				<username><![CDATA[root@10.0.10.68 55760 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Block DMZ to MEDIA]]></descr>
+			<interface>opt5</interface>
+			<type>block</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<address>10.0.80.0/24</address>
+			</destination>
+			<id></id>
+			<tracker>1773818618</tracker>
+			<created>
+				<time>1773818618</time>
+				<username><![CDATA[root@10.0.10.68 43716 22]]></username>
+			</created>
+			<updated>
+				<time>1773819062</time>
+				<username><![CDATA[root@10.0.10.68 55760 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Allow DMZ DNS]]></descr>
+			<interface>opt5</interface>
+			<type>pass</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<any></any>
+			</source>
 			<destination>
 				<address>10.0.60.1</address>
 				<port>53</port>
-		</destination>
+			</destination>
 			<protocol>tcp/udp</protocol>
 			<id></id>
 			<tracker>1773080514</tracker>
-	<created>
+			<created>
 				<time>1773080514</time>
-				<username>root@10.0.10.68 42626 22</username>
+				<username><![CDATA[root@10.0.10.68 42626 22]]></username>
 			</created>
 			<updated>
-				<time>1773165681</time>
-				<username>root@10.0.10.68 50298 22</username>
+				<time>1773819062</time>
+				<username><![CDATA[root@10.0.10.68 55760 22]]></username>
 			</updated>
 		</rule>
 		<rule>
-			<descr>Allow DMZ internet</descr>
+			<descr><![CDATA[Allow DMZ internet]]></descr>
 			<interface>opt5</interface>
 			<type>pass</type>
 			<ipprotocol>inet</ipprotocol>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<source>
 				<any></any>
-		</source>
+			</source>
 			<destination>
 				<any></any>
-		</destination>
+			</destination>
 			<id></id>
 			<tracker>1773080515</tracker>
-	<created>
+			<created>
 				<time>1773080515</time>
-				<username>root@10.0.10.68 42626 22</username>
+				<username><![CDATA[root@10.0.10.68 42626 22]]></username>
 			</created>
 			<updated>
-				<time>1773165681</time>
-				<username>root@10.0.10.68 50298 22</username>
+				<time>1773819063</time>
+				<username><![CDATA[root@10.0.10.68 55760 22]]></username>
 			</updated>
 		</rule>
 		<rule>
-			<descr>Block SANDBOX outbound</descr>
+			<descr><![CDATA[Block SANDBOX outbound]]></descr>
 			<interface>opt6</interface>
 			<type>block</type>
 			<ipprotocol>inet</ipprotocol>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<source>
 				<any></any>
 			</source>
@@ -1366,19 +1778,19 @@
 			<tracker>1773081511</tracker>
 			<created>
 				<time>1773081511</time>
-				<username>root@10.0.10.68 48156 22</username>
+				<username><![CDATA[root@10.0.10.68 48156 22]]></username>
 			</created>
 			<updated>
 				<time>1773081511</time>
-				<username>root@10.0.10.68 48156 22</username>
+				<username><![CDATA[root@10.0.10.68 48156 22]]></username>
 			</updated>
 		</rule>
 		<rule>
-			<descr>Allow GUEST to gateway</descr>
+			<descr><![CDATA[Allow GUEST to gateway]]></descr>
 			<interface>opt7</interface>
 			<type>pass</type>
 			<ipprotocol>inet</ipprotocol>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<source>
 				<any></any>
 			</source>
@@ -1389,19 +1801,19 @@
 			<tracker>1773085121</tracker>
 			<created>
 				<time>1773085121</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</created>
 			<updated>
 				<time>1773085121</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</updated>
 		</rule>
 		<rule>
-			<descr>Block GUEST to ALL_RFC1918</descr>
+			<descr><![CDATA[Block GUEST to ALL_RFC1918]]></descr>
 			<interface>opt7</interface>
 			<type>block</type>
 			<ipprotocol>inet</ipprotocol>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<source>
 				<any></any>
 			</source>
@@ -1412,19 +1824,19 @@
 			<tracker>1773085122</tracker>
 			<created>
 				<time>1773085122</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</created>
 			<updated>
 				<time>1773085122</time>
-				<username>root@10.0.10.68 41226 22</username>
+				<username><![CDATA[root@10.0.10.68 41226 22]]></username>
 			</updated>
 		</rule>
 		<rule>
-			<descr>Allow GUEST DNS</descr>
+			<descr><![CDATA[Allow GUEST DNS]]></descr>
 			<interface>opt7</interface>
 			<type>pass</type>
 			<ipprotocol>inet</ipprotocol>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<source>
 				<any></any>
 			</source>
@@ -1437,19 +1849,19 @@
 			<tracker>1773081515</tracker>
 			<created>
 				<time>1773081515</time>
-				<username>root@10.0.10.68 48156 22</username>
+				<username><![CDATA[root@10.0.10.68 48156 22]]></username>
 			</created>
 			<updated>
 				<time>1773081515</time>
-				<username>root@10.0.10.68 48156 22</username>
+				<username><![CDATA[root@10.0.10.68 48156 22]]></username>
 			</updated>
 		</rule>
 		<rule>
-			<descr>Allow GUEST internet</descr>
+			<descr><![CDATA[Allow GUEST internet]]></descr>
 			<interface>opt7</interface>
 			<type>pass</type>
 			<ipprotocol>inet</ipprotocol>
-			<statetype>keep state</statetype>
+			<statetype><![CDATA[keep state]]></statetype>
 			<source>
 				<any></any>
 			</source>
@@ -1460,11 +1872,216 @@
 			<tracker>1773081515</tracker>
 			<created>
 				<time>1773081515</time>
-				<username>root@10.0.10.68 48156 22</username>
+				<username><![CDATA[root@10.0.10.68 48156 22]]></username>
 			</created>
 			<updated>
 				<time>1773081515</time>
-				<username>root@10.0.10.68 48156 22</username>
+				<username><![CDATA[root@10.0.10.68 48156 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Block Media to Internal Networks]]></descr>
+			<interface>opt8</interface>
+			<type>block</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<address>ALL_RFC1918</address>
+			</destination>
+			<id></id>
+			<tracker>1773818615</tracker>
+			<created>
+				<time>1773818615</time>
+				<username><![CDATA[root@10.0.10.68 43716 22]]></username>
+			</created>
+			<updated>
+				<time>1773818615</time>
+				<username><![CDATA[root@10.0.10.68 43716 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Allow Media to Internet]]></descr>
+			<interface>opt8</interface>
+			<type>pass</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<any></any>
+			</destination>
+			<id></id>
+			<tracker>1773818615</tracker>
+			<created>
+				<time>1773818615</time>
+				<username><![CDATA[root@10.0.10.68 43716 22]]></username>
+			</created>
+			<updated>
+				<time>1773818615</time>
+				<username><![CDATA[root@10.0.10.68 43716 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<type>pass</type>
+			<interface>WireGuard</interface>
+			<ipprotocol>inet</ipprotocol>
+			<descr><![CDATA[Passed via EasyRule]]></descr>
+			<source>
+				<address>10.99.0.0/24</address>
+			</source>
+			<destination>
+				<address>10.0.50.0/24</address>
+			</destination>
+			<created>
+				<time>1784996946</time>
+				<username><![CDATA[EasyRule]]></username>
+			</created>
+			<tracker>1784996946</tracker>
+		</rule>
+		<rule>
+			<descr><![CDATA[Allow Sophy VPN to DNS]]></descr>
+			<interface>opt9</interface>
+			<type>pass</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<address>10.0.90.1</address>
+				<port>53</port>
+			</destination>
+			<protocol>tcp/udp</protocol>
+			<id></id>
+			<tracker>1793809278</tracker>
+			<created>
+				<time>1793809278</time>
+				<username><![CDATA[root@10.0.10.68 52946 22]]></username>
+			</created>
+			<updated>
+				<time>1793809278</time>
+				<username><![CDATA[root@10.0.10.68 52946 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Allow Sophy VPN to Personal]]></descr>
+			<interface>opt9</interface>
+			<type>pass</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<address>10.0.20.0/24</address>
+			</destination>
+			<id></id>
+			<tracker>1793809279</tracker>
+			<created>
+				<time>1793809279</time>
+				<username><![CDATA[root@10.0.10.68 52946 22]]></username>
+			</created>
+			<updated>
+				<time>1793809279</time>
+				<username><![CDATA[root@10.0.10.68 52946 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Allow Sophy VPN to Lab Services]]></descr>
+			<interface>opt9</interface>
+			<type>pass</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<address>10.0.50.0/24</address>
+			</destination>
+			<protocol>tcp</protocol>
+			<id></id>
+			<tracker>1793809279</tracker>
+			<created>
+				<time>1793809279</time>
+				<username><![CDATA[root@10.0.10.68 52946 22]]></username>
+			</created>
+			<updated>
+				<time>1793809279</time>
+				<username><![CDATA[root@10.0.10.68 52946 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Allow Sophy VPN to Media]]></descr>
+			<interface>opt9</interface>
+			<type>pass</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<address>10.0.80.0/24</address>
+			</destination>
+			<protocol>tcp</protocol>
+			<id></id>
+			<tracker>1793809280</tracker>
+			<created>
+				<time>1793809280</time>
+				<username><![CDATA[root@10.0.10.68 52946 22]]></username>
+			</created>
+			<updated>
+				<time>1793809280</time>
+				<username><![CDATA[root@10.0.10.68 52946 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Default Block Sophy VPN to other VLANs]]></descr>
+			<interface>opt9</interface>
+			<type>block</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<address>ALL_RFC1918</address>
+			</destination>
+			<id></id>
+			<tracker>1793809280</tracker>
+			<created>
+				<time>1793809280</time>
+				<username><![CDATA[root@10.0.10.68 52946 22]]></username>
+			</created>
+			<updated>
+				<time>1793809280</time>
+				<username><![CDATA[root@10.0.10.68 52946 22]]></username>
+			</updated>
+		</rule>
+		<rule>
+			<descr><![CDATA[Allow Sophy VPN to Internet]]></descr>
+			<interface>opt9</interface>
+			<type>pass</type>
+			<ipprotocol>inet</ipprotocol>
+			<statetype><![CDATA[keep state]]></statetype>
+			<source>
+				<any></any>
+			</source>
+			<destination>
+				<any></any>
+			</destination>
+			<id></id>
+			<tracker>1793809281</tracker>
+			<created>
+				<time>1793809281</time>
+				<username><![CDATA[root@10.0.10.68 52946 22]]></username>
+			</created>
+			<updated>
+				<time>1793809281</time>
+				<username><![CDATA[root@10.0.10.68 52946 22]]></username>
 			</updated>
 		</rule>
 		<separator>
@@ -1483,22 +2100,29 @@
 		<alias>
 			<name>RFC1918_excluding_LAB_SERVICES</name>
 			<type>network</type>
-			<address>10.0.10.0/24 10.0.20.0/24 10.0.30.0/24 10.0.40.0/24 10.0.60.0/24 10.0.66.0/24 10.0.70.0/24 172.16.0.0/12 192.168.0.0/16</address>
-			<descr>RFC1918 minus LAB_SERVICES &#8212; intra-lab traffic allowed, cross-VLAN blocked</descr>
-			<detail>Management||Trusted||Work||IoT||DMZ||Sandbox||Guest||Other RFC1918||Other RFC1918</detail>
+			<address>10.0.10.0/24 10.0.20.0/24 10.0.30.0/24 10.0.40.0/24 10.0.60.0/24 10.0.66.0/24 10.0.70.0/24 10.0.80.0/24 172.16.0.0/12 192.168.0.0/16</address>
+			<descr><![CDATA[RFC1918 minus LAB_SERVICES &mdash; intra-lab traffic allowed, cross-VLAN blocked]]></descr>
+			<detail><![CDATA[Management||Trusted||Work||IoT||DMZ||Sandbox||Guest||Other RFC1918||Other RFC1918]]></detail>
 		</alias>
 		<alias>
-			<descr>All private IPv4 ranges (RFC 1918)</descr>
+			<descr><![CDATA[All private IPv4 ranges (RFC 1918)]]></descr>
 			<detail></detail>
 			<address>10.0.0.0/8 172.16.0.0/12 192.168.0.0/16</address>
 			<name>ALL_RFC1918</name>
 			<type>network</type>
 		</alias>
 		<alias>
-			<descr>Subnets MANAGEMENT cannot initiate connections to: WORK and SANDBOX</descr>
+			<descr><![CDATA[Subnets MANAGEMENT cannot initiate connections to: WORK and SANDBOX]]></descr>
 			<detail></detail>
 			<address>10.0.30.0/24 10.0.66.0/24</address>
 			<name>MANAGEMENT_DENIED</name>
+			<type>network</type>
+		</alias>
+		<alias>
+			<descr><![CDATA[re-lab template builder + ephemeral RE job VMs (10.0.66.49-.69)]]></descr>
+			<detail></detail>
+			<address>10.0.66.49/32 10.0.66.50/31 10.0.66.52/30 10.0.66.56/29 10.0.66.64/30 10.0.66.68/31</address>
+			<name>RE_LAB_HOSTS</name>
 			<type>network</type>
 		</alias>
 	</aliases>
@@ -1624,73 +2248,91 @@
 			<host>analytics</host>
 			<domain>sirhexx.com</domain>
 			<ip>10.0.60.10</ip>
-			<descr>Routing to Umami</descr>
+			<descr><![CDATA[Routing to Umami]]></descr>
 			<aliases></aliases>
 		</hosts>
 		<hosts>
 			<host>themis</host>
 			<domain>sirhexx.com</domain>
 			<ip>10.0.20.103</ip>
-			<descr>DNS Host override for the Themis tablet MDM application MVP</descr>
+			<descr><![CDATA[DNS Host override for the Themis tablet MDM application MVP]]></descr>
 			<aliases></aliases>
 		</hosts>
+		<acls>
+			<aclname><![CDATA[WireGuard]]></aclname>
+			<aclaction>allow</aclaction>
+			<description><![CDATA[WireGuard Unbound ACL (DO NOT EDIT/DELETE!)]]></description>
+			<aclid>0</aclid>
+			<row>
+				<acl_network>10.99.0.0</acl_network>
+				<mask>24</mask>
+				<description><![CDATA[tun_wg0]]></description>
+			</row>
+		</acls>
 	</unbound>
 	<vlans>
 		<vlan>
 			<if>vtnet1</if>
 			<tag>30</tag>
 			<pcp></pcp>
-			<descr>WORK</descr>
+			<descr><![CDATA[WORK]]></descr>
 			<vlanif>vtnet1.30</vlanif>
 		</vlan>
 		<vlan>
 			<if>vtnet1</if>
 			<tag>50</tag>
 			<pcp></pcp>
-			<descr>LAB_SERVICES</descr>
+			<descr><![CDATA[LAB_SERVICES]]></descr>
 			<vlanif>vtnet1.50</vlanif>
 		</vlan>
 		<vlan>
 			<if>vtnet1</if>
 			<tag>20</tag>
 			<pcp></pcp>
-			<descr>TRUSTED</descr>
+			<descr><![CDATA[TRUSTED]]></descr>
 			<vlanif>vtnet1.20</vlanif>
 		</vlan>
 		<vlan>
 			<if>vtnet1</if>
 			<tag>40</tag>
 			<pcp></pcp>
-			<descr>IoT</descr>
+			<descr><![CDATA[IoT]]></descr>
 			<vlanif>vtnet1.40</vlanif>
 		</vlan>
 		<vlan>
 			<tag>60</tag>
 			<if>vtnet1</if>
 			<pcp></pcp>
-			<descr>DMZ</descr>
+			<descr><![CDATA[DMZ]]></descr>
 			<vlanif>vtnet1.60</vlanif>
 		</vlan>
 		<vlan>
 			<tag>66</tag>
 			<if>vtnet1</if>
 			<pcp></pcp>
-			<descr>SANDBOX</descr>
+			<descr><![CDATA[SANDBOX]]></descr>
 			<vlanif>vtnet1.66</vlanif>
 		</vlan>
 		<vlan>
 			<tag>70</tag>
 			<if>vtnet1</if>
 			<pcp></pcp>
-			<descr>GUEST</descr>
+			<descr><![CDATA[GUEST]]></descr>
 			<vlanif>vtnet1.70</vlanif>
+		</vlan>
+		<vlan>
+			<tag>80</tag>
+			<if>vtnet1</if>
+			<pcp></pcp>
+			<descr><![CDATA[MEDIA]]></descr>
+			<vlanif>vtnet1.80</vlanif>
 		</vlan>
 	</vlans>
 	<qinqs></qinqs>
 	<revision>
-		<time>1773166966</time>
-		<description>ansible pfsense_rule removed 'NGINX to Umami' on 'DMZ'</description>
-		<username>root@10.0.10.68 46886 22</username>
+		<time>1793809465</time>
+		<description><![CDATA[admin@10.0.10.68 (Local Database): Interfaces settings changed]]></description>
+		<username><![CDATA[admin@10.0.10.68 (Local Database)]]></username>
 	</revision>
 	<gateways>
 		<gateway_item>
@@ -1699,7 +2341,7 @@
 			<name>WAN_DHCP</name>
 			<weight>1</weight>
 			<ipprotocol>inet</ipprotocol>
-			<descr>Interface WAN_DHCP Gateway</descr>
+			<descr><![CDATA[Interface WAN_DHCP Gateway]]></descr>
 			<gw_down_kill_states></gw_down_kill_states>
 		</gateway_item>
 		<gateway_item>
@@ -1708,18 +2350,19 @@
 			<name>WAN_DHCP6</name>
 			<weight>1</weight>
 			<ipprotocol>inet6</ipprotocol>
-			<descr>Interface WAN_DHCP6 Gateway</descr>
+			<descr><![CDATA[Interface WAN_DHCP6 Gateway]]></descr>
 			<gw_down_kill_states></gw_down_kill_states>
 		</gateway_item>
 	</gateways>
 	<cert>
 		<refid>6990e84427dab</refid>
-		<descr>GUI default (6990e84427dab)</descr>
+		<descr><![CDATA[GUI default (6990e84427dab)]]></descr>
 		<type>server</type>
-		<crt>LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUViekNDQTFlZ0F3SUJBZ0lJWXlQTFRYWGtJOGd3RFFZSktvWklodmNOQVFFTEJRQXdWakUwTURJR0ExVUUKQ2hNcmNHWlRaVzV6WlNCSFZVa2daR1ZtWVhWc2RDQlRaV3htTFZOcFoyNWxaQ0JEWlhKMGFXWnBZMkYwWlRFZQpNQndHQTFVRUF4TVZjR1pUWlc1elpTMDJPVGt3WlRnME5ESTNaR0ZpTUI0WERUSTJNREl4TkRJeE1qVXlORm9YCkRUSTNNRE14T1RJeE1qVXlORm93VmpFME1ESUdBMVVFQ2hNcmNHWlRaVzV6WlNCSFZVa2daR1ZtWVhWc2RDQlQKWld4bUxWTnBaMjVsWkNCRFpYSjBhV1pwWTJGMFpURWVNQndHQTFVRUF4TVZjR1pUWlc1elpTMDJPVGt3WlRnMApOREkzWkdGaU1JSUJJakFOQmdrcWhraUc5dzBCQVFFRkFBT0NBUThBTUlJQkNnS0NBUUVBcGdvSkZkN2xpNU5YCjF0Wjg1UDU3eVQzeCtEcXZVSGdMMzE2RCtScDIzVEpKdldFVDFNcWsvSjJZNXpzdmo1NWpzZDNmSmR6VXhZK28KSVVZcC9WTGIrL3dBbWs2U09ZclorMFBqZ3hFVDFZelFPMm1kQmFURVhOempDOGJkcm1NdDhSZjY4eUtkUjZrMAovWndjRmFpcDVTeXNPZWtYaUVYS1B3TjZJaE0wenBYQmxTckYwNTRZNXk2eVdUWHpVQ01oWjBFZGRLc0lxUERSCm1IbUdrMUExaEdPM2wvcFJpZVl5czJsdGpEZXduRlNkRVVmV2gyeEk0Q0c4Q3loeXZqTFZqRHlpNGVrSGVlbUgKQkFqTHhaSEg1RkJMNXoyeEp2WTQ5VzAweHczMW5wcmhzVGRob09KVURTbk05WGRTOGhySUFOKzNNUTlkWld6awpOV0dqZnpqSVJRSURBUUFCbzRJQlB6Q0NBVHN3Q1FZRFZSMFRCQUl3QURBUkJnbGdoa2dCaHZoQ0FRRUVCQU1DCkJrQXdDd1lEVlIwUEJBUURBZ1dnTURNR0NXQ0dTQUdHK0VJQkRRUW1GaVJQY0dWdVUxTk1JRWRsYm1WeVlYUmwKWkNCVFpYSjJaWElnUTJWeWRHbG1hV05oZEdVd0hRWURWUjBPQkJZRUZLeDdiMVhIQ0hXNll2eVdJTEUveWo1WAo3NWRlTUc4R0ExVWRJd1JvTUdhaFdxUllNRll4TkRBeUJnTlZCQW9USzNCbVUyVnVjMlVnUjFWSklHUmxabUYxCmJIUWdVMlZzWmkxVGFXZHVaV1FnUTJWeWRHbG1hV05oZEdVeEhqQWNCZ05WQkFNVEZYQm1VMlZ1YzJVdE5qazUKTUdVNE5EUXlOMlJoWW9JSVl5UExUWFhrSThnd0p3WURWUjBsQkNBd0hnWUlLd1lCQlFVSEF3RUdDQ3NHQVFVRgpCd01DQmdnckJnRUZCUWdDQWpBZ0JnTlZIUkVFR1RBWGdoVndabE5sYm5ObExUWTVPVEJsT0RRME1qZGtZV0l3CkRRWUpLb1pJaHZjTkFRRUxCUUFEZ2dFQkFBckhKYk4yS3V1RWE1OEVXZlA0TjlRNU5TMjZIWE9HOU1BTDlZckYKRW04eUYrR1BjUmhVUW5IbGs1OWpvRmZJOVVObHk2L3NBRDhGQS8wam5QMUxBSS90VWhqa2hObGJoVWIvWXUzLwpQcVAvWkxzelVVTFlqWnNMdU5HMkFPNHUwL21rcFJTc01QVlNMTWNOL2FkUDJ3SzM4dTN4TnVlbzYyUTBVVzh2CkdJSlE1a2ZyL2ZHWTZtK3gvYzlwdXpkZzd1V3ZXRzFTWWFkNnQrQW9kd3ZOR2h1NkJObEYwRUcyK09UMjdaVzEKLzgyUkFrV0c1d3NqalFNa1FUSEpKZzJrcjlKdzFVTzl6QmxybVZoL3ZNcU5iNjdoZ1BlWkFUSkp2WmVralU3eQp3TEpWMG5yVDkybzhMNkgzMm9jNkczUlZCelREVm0vTkVjU1Q5ek5qL3RxVk1wcz0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=</crt>
+		<crt>LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUViekNDQTFlZ0F3SUJBZ0lJYklxQVdhdXNPWWt3RFFZSktvWklodmNOQVFFTEJRQXdWakUwTURJR0ExVUUKQ2hNcmNHWlRaVzV6WlNCSFZVa2daR1ZtWVhWc2RDQlRaV3htTFZOcFoyNWxaQ0JEWlhKMGFXWnBZMkYwWlRFZQpNQndHQTFVRUF4TVZjR1pUWlc1elpTMDJPVGt3WlRnME5ESTNaR0ZpTUI0WERUSTJNRGt6TURBd05EWXdNMW9YCkRUSTNNVEV3TWpBd05EWXdNMW93VmpFME1ESUdBMVVFQ2hNcmNHWlRaVzV6WlNCSFZVa2daR1ZtWVhWc2RDQlQKWld4bUxWTnBaMjVsWkNCRFpYSjBhV1pwWTJGMFpURWVNQndHQTFVRUF4TVZjR1pUWlc1elpTMDJPVGt3WlRnMApOREkzWkdGaU1JSUJJakFOQmdrcWhraUc5dzBCQVFFRkFBT0NBUThBTUlJQkNnS0NBUUVBd0d0dThXSGZJdjVLCmp5MlVOZFhUbVN4ZlN6ZFNsdnNkSEdWQ3A5ZG1sVkpaQ202Y1NSMnhBUVRFRDNScTR6SFdMS2FmLzJPZEpzSSsKd0NBZ2VOZzgrbEk5VDZEU2JXNGxIYzhDWmk2QlpBNmxjMHA4eG9IOVpnbFJSQWJ2ZFBvNmh4R1luSkFQSHh5VwpVU0gwNGF3Q2t3QlFGQkdKTnB0M3B3MUJsbE1oc01GNkdmcnBWc0trSldwZ0FJQzB4NXZBcHJPdG52L29HelU5CkRVNWZieFhXRW55ZzE0RzF5UENVRG8wWGx0OTJOb3VJS1dqeEQ2U0MwQktLU0MvNnZCYVFxbXlVSFpVRWtPNTUKTTRBcGpYcFdzb1ppbVYwVDYvK2djUmpmMVNLeGZsRmx0RTM3UTIyeWkwcjNFbXlySm1ZdVlldnBnNHc5R1JzYQoyeTM4OGxCTGJ3SURBUUFCbzRJQlB6Q0NBVHN3Q1FZRFZSMFRCQUl3QURBUkJnbGdoa2dCaHZoQ0FRRUVCQU1DCkJrQXdDd1lEVlIwUEJBUURBZ1dnTURNR0NXQ0dTQUdHK0VJQkRRUW1GaVJQY0dWdVUxTk1JRWRsYm1WeVlYUmwKWkNCVFpYSjJaWElnUTJWeWRHbG1hV05oZEdVd0hRWURWUjBPQkJZRUZEOFVrWjdOQXZicFExYlROWW1MYkxSSQp5cnJiTUc4R0ExVWRJd1JvTUdhaFdxUllNRll4TkRBeUJnTlZCQW9USzNCbVUyVnVjMlVnUjFWSklHUmxabUYxCmJIUWdVMlZzWmkxVGFXZHVaV1FnUTJWeWRHbG1hV05oZEdVeEhqQWNCZ05WQkFNVEZYQm1VMlZ1YzJVdE5qazUKTUdVNE5EUXlOMlJoWW9JSWJJcUFXYXVzT1lrd0p3WURWUjBsQkNBd0hnWUlLd1lCQlFVSEF3RUdDQ3NHQVFVRgpCd01DQmdnckJnRUZCUWdDQWpBZ0JnTlZIUkVFR1RBWGdoVndabE5sYm5ObExUWTVPVEJsT0RRME1qZGtZV0l3CkRRWUpLb1pJaHZjTkFRRUxCUUFEZ2dFQkFDZk9MU3NqcUM0VndpOEdvVUFoYk0yendQRG81c0xwQlNDRXA3ZXUKcUs3TmcrV0p5NW1peTEyRVp2VWt5bCtKbXAvV0NCZ0R0R3lxd2JyblIrT1pHVVlVMVRsMnU0TUt5UktLVUJQbgpmRHFoSmNsbmdnUXRjaXJGOWhZdXhnT1c5aC8vMkNNZEFqdEoyQzZCN3FNYk5QUFI5eEJDWlFUZUFuYURYTVBVCk5hUGNoSUpwdDRtWkJSVjZmTXZoVlluenBKNXNrZ0tzRzlvNWZGeEM4L1Q1c1BCMnQ2K0Z1MDI4U0FnTDdLWmIKL29vMGowQTRJTVdvdmhoRDFhcUw0Z0NTRkxUb2Z5Smc4NmtqNDA3QkZWMGpMeWU0bUUxTWxyem9Za1QyZWZrNgpLK21rVmhrRFpFRzdQNFpaWHNsZE9wL0hpZUl2RWZKY0hQT2YzbEZxMW9zS09nZz0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=</crt>
 		<prv>REDACTED</prv>
 	</cert>
-	<ppps></ppps>
+	<ppps>
+	</ppps>
 	<ntpd>
 		<enable>enabled</enable>
 		<orphan></orphan>
@@ -1733,10 +2376,18 @@
 		<package>
 			<name>suricata</name>
 			<website>http://suricata-ids.org/</website>
-			<descr>High Performance Network IDS, IPS and Security Monitoring engine by OISF.</descr>
+			<descr><![CDATA[High Performance Network IDS, IPS and Security Monitoring engine by OISF.]]></descr>
 			<version>7.0.8_5</version>
 			<configurationfile>suricata.xml</configurationfile>
 			<include_file>/usr/local/pkg/suricata/suricata.inc</include_file>
+		</package>
+		<package>
+			<name>WireGuard</name>
+			<descr><![CDATA[WireGuard is an extremely simple yet fast and modern VPN&lt;br /&gt;that utilizes state-of-the-art cryptography. It aims to be&lt;br /&gt;faster, simpler, leaner, and more useful than IPSec, while&lt;br /&gt;avoiding the massive headache. It intends to be considerably&lt;br /&gt;more performant than OpenVPN. WireGuard is designed as a&lt;br /&gt;general purpose VPN for running on embedded interfaces and&lt;br /&gt;super computers alike, fit for many different circumstances.&lt;br /&gt;Initially released for the Linux kernel, it is now&lt;br /&gt;cross-platform and widely deployable. It is currently under&lt;br /&gt;heavy development, but already it might be regarded as the&lt;br /&gt;most secure, easiest to use, and simplest VPN solution in&lt;br /&gt;the industry.]]></descr>
+			<pkginfolink>https://github.com/pfsense/FreeBSD-ports/commits/devel/net/pfSense-pkg-WireGuard</pkginfolink>
+			<version>0.2.9_6</version>
+			<configurationfile>wireguard.xml</configurationfile>
+			<include_file>/usr/local/pkg/wireguard/includes/wg.inc</include_file>
 		</package>
 		<suricata>
 			<config>
@@ -1773,17 +2424,126 @@
 			<section>Services</section>
 			<url>/suricata/suricata_interfaces.php</url>
 		</menu>
+		<menu>
+			<name>WireGuard</name>
+			<section>VPN</section>
+			<url>/wg/vpn_wg_tunnels.php</url>
+		</menu>
+		<menu>
+			<name>WireGuard</name>
+			<section>Status</section>
+			<url>/wg/status_wireguard.php</url>
+		</menu>
 		<service>
 			<name>suricata</name>
 			<rcfile>suricata.sh</rcfile>
 			<executable>suricata</executable>
-			<description>Suricata IDS/IPS Daemon</description>
+			<description><![CDATA[Suricata IDS/IPS Daemon]]></description>
 		</service>
+		<service>
+			<name>wireguard</name>
+			<rcfile>wireguardd</rcfile>
+			<executable>php_wg</executable>
+			<description><![CDATA[WireGuard]]></description>
+		</service>
+		<shellcmdsettings>
+			<config>
+				<cmd>service wireguardd start</cmd>
+				<cmdtype>earlyshellcmd</cmdtype>
+				<description><![CDATA[WireGuard earlyshellcmd (DO NOT EDIT/DELETE!)]]></description>
+			</config>
+		</shellcmdsettings>
+		<wireguard>
+			<config>
+				<enable>on</enable>
+				<keep_conf>yes</keep_conf>
+				<resolve_interval>300</resolve_interval>
+				<resolve_interval_track>no</resolve_interval_track>
+				<interface_group>all</interface_group>
+				<hide_secrets>yes</hide_secrets>
+				<hide_peers>yes</hide_peers>
+			</config>
+			<tunnels>
+				<item>
+					<addresses>
+						<row>
+							<address>10.99.0.1</address>
+							<mask>24</mask>
+							<descr></descr>
+						</row>
+					</addresses>
+					<name>tun_wg0</name>
+					<enabled>yes</enabled>
+					<descr><![CDATA[homelab-vpn]]></descr>
+					<listenport>51820</listenport>
+					<privatekey>REDACTED</privatekey>
+					<publickey>aLXq+nBT8IVnxrm23nv5edhCEUnaPm/6357J4FD0bhI=</publickey>
+					<mtu>1420</mtu>
+				</item>
+				<item>
+					<addresses></addresses>
+					<name>tun_wg1</name>
+					<enabled>yes</enabled>
+					<descr><![CDATA[sophy-vpn]]></descr>
+					<listenport>51821</listenport>
+					<privatekey>REDACTED</privatekey>
+					<publickey>1IgycKeV469ieoktxsMgzU8HNfPdNRZ6ffwzawN8/Wg=</publickey>
+					<mtu>1420</mtu>
+				</item>
+			</tunnels>
+			<peers>
+				<item>
+					<allowedips>
+						<row>
+							<address>10.99.0.2</address>
+							<mask>32</mask>
+							<descr></descr>
+						</row>
+					</allowedips>
+					<enabled>yes</enabled>
+					<tun>tun_wg0</tun>
+					<descr><![CDATA[james-laptop]]></descr>
+					<persistentkeepalive></persistentkeepalive>
+					<publickey>FIfkrkON/FzAFNLv9FDvYw5bPGzliSsb+ebUdIDhvAk=</publickey>
+					<presharedkey></presharedkey>
+				</item>
+				<item>
+					<allowedips>
+						<row>
+							<address>10.0.90.11</address>
+							<mask>32</mask>
+							<descr><![CDATA[Sophy-01 - Harmony&#039;s Tablet]]></descr>
+						</row>
+					</allowedips>
+					<enabled>yes</enabled>
+					<tun>tun_wg1</tun>
+					<descr><![CDATA[sophy-01]]></descr>
+					<persistentkeepalive></persistentkeepalive>
+					<publickey>A8Nh3nvUV85i3f4iagUtWs3UzuWnAvZm1WhJyS101hI=</publickey>
+					<presharedkey></presharedkey>
+				</item>
+				<item>
+					<allowedips>
+						<row>
+							<address>10.0.90.12</address>
+							<mask>32</mask>
+							<descr><![CDATA[Sophy-02 Ember&#039;s Tablet]]></descr>
+						</row>
+					</allowedips>
+					<enabled>yes</enabled>
+					<tun>tun_wg1</tun>
+					<descr><![CDATA[sophy-02]]></descr>
+					<persistentkeepalive></persistentkeepalive>
+					<publickey>aohY5i3nqzKcjeVUBX/PKnMN3QLqTTgGtHMQ7nmvois=</publickey>
+					<presharedkey></presharedkey>
+				</item>
+			</peers>
+		</wireguard>
 	</installedpackages>
 	<dyndnses>
 		<dyndns>
 			<type>namecheap</type>
-			<username>SirHexxus</username>
+			<username><![CDATA[SirHexxus]]></username>
 			<password>REDACTED</password>
 			<host>*</host>
 			<domainname>sirhexx.com</domainname>
@@ -1796,9 +2556,35 @@
 			<updateurl></updateurl>
 			<resultmatch></resultmatch>
 			<requestif>wan</requestif>
-			<descr>DDNS for SirHexx.com subdomains</descr>
+			<descr><![CDATA[DDNS for SirHexx.com subdomains]]></descr>
 			<force></force>
 			<id>0</id>
 		</dyndns>
+		<dyndns>
+			<type>namecheap</type>
+			<username><![CDATA[SirHexxus]]></username>
+			<password>REDACTED</password>
+			<host>*</host>
+			<domainname>hexxusweb.com</domainname>
+			<mx></mx>
+			<enable></enable>
+			<interface>wan</interface>
+			<zoneid></zoneid>
+			<ttl></ttl>
+			<maxcacheage></maxcacheage>
+			<updateurl></updateurl>
+			<resultmatch></resultmatch>
+			<requestif>wan</requestif>
+			<descr><![CDATA[DDNS for Hexxusweb.com subdomains]]></descr>
+			<force></force>
+			<id>1</id>
+		</dyndns>
 	</dyndnses>
+	<ifgroups>
+		<ifgroupentry>
+			<ifname>WireGuard</ifname>
+			<descr><![CDATA[WireGuard Interface Group (DO NOT EDIT/DELETE!)]]></descr>
+			<members></members>
+		</ifgroupentry>
+	</ifgroups>
 </pfsense>
