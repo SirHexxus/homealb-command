@@ -66,7 +66,9 @@ included (design doc §7.4): WG Tunnel on the tablet, `tun_wg1` / `SOPHY_VPN`
 on pfSense, `10.0.90.0/24`. Client configs are in `~/.config/themis/wg/` and go
 onto a tablet by QR code (ADB cannot write shared storage). Headwind blocks the
 VPN-consent and permission dialogs, so `sophy-harden` sets those answers, plus
-always-on. **Lockdown stays off until after the rack move** — with the rack dark
+always-on. Always-on alone boots an empty VPN: in WG Tunnel, `home` must be
+**primary** and General Settings > Android Integrations > **Allow Always-On
+VPN** on. Those two are app-private — ADB cannot set or check them. **Lockdown stays off until after the rack move** — with the rack dark
 and lockdown on, the tablets would have no network at all, Themis included.
 While Themis lives on the dual-homed laptop, `bin/incus-poc-up` pins
 `10.0.90.0/24 via 10.0.20.1` to the Wi-Fi profile; without it replies leave the
