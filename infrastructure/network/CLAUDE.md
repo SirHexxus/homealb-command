@@ -57,6 +57,20 @@ Key cross-VLAN allows (non-obvious rules):
 - DMZ (VLAN 60) → n8n :5678 on VLAN 50 — Ariadne proxy for automation.hexxusweb.com
 - DMZ (VLAN 60) → all VLAN 80 media service ports — Ariadne proxy for media subdomains
 - Management (VLAN 10) → all VLANs — full admin access
+- SOPHY_VPN (`tun_wg1`, 10.0.90.0/24, UDP 51821) mirrors Personal for the Sophy
+  tablets — `pfsense_firewall/tasks/sophy_vpn.yml`, tag `sophy_vpn`
+
+WireGuard tunnels and peers are GUI-only (pfsensible has no module); only their
+firewall rules are in Ansible. Two exist: `tun_wg0` (laptop, 10.99.0.0/24, 51820,
+hand-built) and `tun_wg1` (tablets). See `docs/network-services-architecture.md` §3.
+
+Anti-spoof: pfSense drops a packet whose source belongs to another interface's
+subnet. A dual-homed host must reply out of the NIC whose address it uses, or
+tunnel traffic to it stalls at SYN_SENT (Themis PoC laptop, 2026-11-04).
+
+Tag gotcha: give a new task file its tag on its `import_tasks` line only. Adding
+it to the role's tag list in `provision.yml` makes `--tags <it>` run every task
+in the role.
 
 See `docs/network-services-architecture.md` §4 for complete firewall rules.
 

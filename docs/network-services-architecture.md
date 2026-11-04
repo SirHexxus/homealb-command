@@ -232,6 +232,17 @@ Media apps run directly on TrueNAS R710 (co-located with ZFS storage, no NFS hop
 
 > **Media file storage:** R710 TrueNAS holds all media files on ZFS. *Arr stack (Radarr, Sonarr, Lidarr, Readarr, Prowlarr, Bazarr, qBittorrent) runs as TrueNAS Scale apps. See Orpheus Design Doc v1.1.
 
+### WireGuard tunnels (pfSense)
+
+| Tunnel | Interface | Subnet | Port | Peers | Notes |
+|--------|-----------|--------|------|-------|-------|
+| `tun_wg0` (`homelab-vpn`) | `WireGuard` group (unassigned) | 10.99.0.0/24 (gateway .1) | UDP 51820 | james-laptop 10.99.0.2 | Hand-built 2026-07-25 for admin access away from home; rules on the `WireGuard` group, source-scoped to 10.99.0.0/24, allow Management, Lab Services and Media |
+| `tun_wg1` (`sophy-vpn`) | `SOPHY_VPN` (opt9), MTU 1420 | 10.0.90.0/24 (gateway .1) | UDP 51821 | sophy-01 10.0.90.11, sophy-02 10.0.90.12 | Built 2026-11-04. Full tunnel for the Sophy tablets, up on every network including home. Rules in `pfsense_firewall/tasks/sophy_vpn.yml`. See Themis design doc §7.4 |
+
+Both endpoints are reached as `vpn.sirhexx.com` through the wildcard DDNS. Tunnels and peers are GUI-managed (pfsensible has no WireGuard module); keys are never in git.
+
+> **Return paths for dual-homed hosts:** a host with a NIC on two VLANs must send replies to a tunnel subnet out of the NIC whose address they carry, or pfSense's anti-spoof rule (`block in on ! <if> from <if subnet>`) drops them. The Themis PoC laptop carries `10.0.90.0/24 via 10.0.20.1` on its Wi-Fi profile for this reason. TrueNAS does **not** yet have a `10.0.90.0/24 via 10.0.80.1` route, so direct tunnel connections to 10.0.80.5 would fail; the tablets reach Jellyfin through `watch.sirhexx.com` (NAT reflection → Ariadne) and are unaffected.
+
 ---
 
 ## 4. Firewall Architecture
@@ -274,7 +285,6 @@ Floating: Block | !10.0.30.0/24 -> 10.0.30.0/24  | Block internal -> Work
 - Pass: DMZ -> Internet
 - Block: DMZ -> All internal VLANs (except per-service allows for Ariadne backends)
 - Service allows: Ariadne (10.0.60.10) → ntfy :2586, Umami :3000, all VLAN 80 media services, n8n :5678
-- WireGuard: inbound UDP on designated port -> pfSense WG interface [planned]
 
 **VLAN 66 -- Sandbox**
 - Block: Sandbox -> All internal VLANs
@@ -287,6 +297,23 @@ Floating: Block | !10.0.30.0/24 -> 10.0.30.0/24  | Block internal -> Work
 **VLAN 80 -- Media**
 - Block: MEDIA -> ALL_RFC1918 (no lateral movement)
 - Pass: MEDIA -> Internet (metadata APIs, torrents, updates)
+
+**WAN -- WireGuard handshakes**
+- Pass: UDP 51820 -> (self) (`tun_wg0`, laptop)
+- Pass: UDP 51821 -> (self) (`tun_wg1`, Sophy tablets)
+
+**SOPHY_VPN -- Sophy tablets over `tun_wg1`** (mirrors Personal)
+```
+1. Pass   | any -> 10.0.90.1 tcp/udp 53     | DNS
+2. Pass   | any -> 10.0.20.0/24             | Personal (Themis PoC, MQTT :31000)
+3. Pass   | any -> 10.0.50.0/24 tcp         | Lab Services
+4. Pass   | any -> 10.0.80.0/24 tcp         | Media
+5. Block  | any -> ALL_RFC1918              | Everything else internal
+6. Pass   | any -> any                      | Internet via the home WAN
+```
+
+**WireGuard group -- laptop over `tun_wg0`** (hand-built, not yet in Ansible)
+- Pass: 10.99.0.0/24 -> Management, Lab Services, Media
 
 ---
 
