@@ -47,8 +47,16 @@ SECRET_TAGS = [
 
 
 def _pattern(tag: str) -> re.Pattern[str]:
-    """Match a non-empty <tag>…</tag> element, capturing its text."""
-    return re.compile(rf"(<{re.escape(tag)}>)(?!{PLACEHOLDER}<)([^<]+)(</{re.escape(tag)}>)")
+    """Match a non-empty <tag>…</tag> element, capturing its text.
+
+    The text is either plain or a CDATA section. pfSense wraps some secrets
+    in CDATA (the Dynamic DNS password, as of 2026-11), and plain `[^<]+`
+    cannot match a value that starts with "<![CDATA[", so those were
+    silently left in the example and passed --check.
+    """
+    name = re.escape(tag)
+    value = r"<!\[CDATA\[(?!\]\]>).*?\]\]>|[^<]+"
+    return re.compile(rf"(<{name}>)(?!{PLACEHOLDER}<)({value})(</{name}>)", re.DOTALL)
 
 
 def find_secrets(text: str) -> dict[str, int]:
